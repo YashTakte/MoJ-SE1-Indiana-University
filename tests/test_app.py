@@ -4,7 +4,3 @@ def test_placeholder():
     passes on the initial CI run in ICE 2.
     """
     assert True
-
-
-
-
