@@ -17,3 +17,36 @@
   **Answer:** When teams rely on memory/trust, tests can be skipped under time pressure,
   allowing regressions into main. CI runs tests on every push/PR and blocks merges on failures,
   reducing risk and protecting team velocity.
+
+---
+
+#### ICE 2: The CI/CR "Fire Drill"
+* **Date:** 2025-10-22
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+
+**Roles**
+- **Repo Admin (gatekeeper):** `@github-ytakte`
+- **Process Lead (Actions/PR/log):** `@github-ytakte`
+- **Dev Crew (CI YAML → Green):** `@github-shahshan`
+- **Dev Crew (Failing Test + Fix):** `@github-lelluri`
+- **Reviewer/Scribe:** `@github-ntuhl`, `@github-perezand`
+
+**In-Class Timeline (what we did)**
+1. **Safety Net (Green ✅):** Added `.github/workflows/main.yml` and verified the pipeline ran tests and passed on the self-hosted runners.
+2. **Fire Drill (Red ❌):** Added `test_intentional_failure` to intentionally break CI.
+3. **Code Review:** Process Lead opened the PR and assigned all members; reviewers left diagnostic comments.
+4. **Gatekeeping:** Repo Admin Requested Changes until CI returned to green.
+5. **Fix (Green ✅):** Removed the failing test; CI re-ran and passed.
+6. **Approval:** Repo Admin Approved the PR.  
+
+**Evidence & Reflection**
+- **What this proved:** Our automated checks and review gates catch regressions before merge. The team practiced the full loop: Green -> Red -> Green and Request-Changes -> Approve.
+- **Why it de-risks individual work:** Everyone now has a working template (YAML + review process). When doing the solo drill, adding a bad test will reliably turn the PR red, forcing a fix before approval—reducing "it works on my machine" risk and protecting `main`.
+
+**Homework Evidence Links**
+- `@github-ytakte`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/7)
+- `@github-shahshan`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/11)
+- `@github-lelluri`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/10)
+- `@github-perezand`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/9)
+- `@github-ntuhl`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/8)
+
