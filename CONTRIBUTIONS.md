@@ -46,7 +46,7 @@
 **Homework Evidence Links**
 - `@github-ytakte`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/7)
 - `@github-shahshan`: [Individual demo PR](<paste-URL-here>)
-- `@github-lelluri`: [Individual demo PR](<paste-URL-here>)
+- `@github-lelluri`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/10)
 - `@github-perezand`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/9)
 - `@github-ntuhl`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/8)
 
