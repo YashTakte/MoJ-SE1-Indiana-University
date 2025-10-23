@@ -44,7 +44,7 @@
 - **Why it de-risks individual work:** Everyone now has a working template (YAML + review process). When doing the solo drill, adding a bad test will reliably turn the PR red, forcing a fix before approval—reducing "it works on my machine" risk and protecting `main`.
 
 **Homework Evidence Links**
-- `@github-ytakte`: [Individual demo PR](<paste-URL-here>)
+- `@github-ytakte`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/7)
 - `@github-shahshan`: [Individual demo PR](<paste-URL-here>)
 - `@github-lelluri`: [Individual demo PR](<paste-URL-here>)
 - `@github-perezand`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/9)
