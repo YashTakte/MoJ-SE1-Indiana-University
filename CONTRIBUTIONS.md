@@ -50,3 +50,16 @@
 - `@github-perezand`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/9)
 - `@github-ntuhl`: [Individual demo PR](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/8)
 
+---
+
+#### ICE 7: The Ministry's Filing Cabinet
+* **Date:** 2025-10-27
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`
+* **Roles:**
+    * Repo Admin: `@github-shahshan`
+    * Process Lead: `@github-lelluri`
+    * Dev Crew: `@github-ytakte`, `@github-perezand`
+    * Scribe/QA: `@github-shahshan`
+* **Summary of Work:** Installed SQLAlchemy/Migrate, configured SQLite, defined the User and Joke models, generated the initial migration, and upgraded the DB.
+* **Evidence & Reflection:** In `migrations/versions/<hash>_create_user_and_joke_tables.py`, the `upgrade()` function applies schema changes (creates tables/columns/indexes). The `downgrade()` function reverses those changes to return the DB to the prior state.
+
