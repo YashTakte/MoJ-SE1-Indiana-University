@@ -1,10 +1,10 @@
 import os
 basedir = os.path.abspath(os.path.dirname(__file__))
 class Config:
-    """Set Flask configuration variables."""
-    SECRET_KEY = os.environ.get("SECRET_KEY") or "you-will-never-guess"
+    DEBUG = True
+    TESTING = False
     SQLALCHEMY_DATABASE_URI = (
-        os.environ.get("DATABASE_URL")
-        or f"sqlite:///{os.path.join(basedir, 'app.db')}"
+        os.environ.get("DATABASE_URL") or
+        f"sqlite:///{os.path.join(basedir, 'app.db')}"
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
