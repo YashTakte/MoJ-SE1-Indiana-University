@@ -1,8 +1,8 @@
-"""HTTP routes for the Ministry of Jokes app."""
 from __future__ import annotations
 from flask import Blueprint, jsonify
 bp = Blueprint("routes", __name__)
 @bp.get("/")
-def hello_world():
-    """Proof-of-life route."""
+@bp.get("/index")
+def index():
+    """Main 'Hello World' route (proof-of-life)."""
     return jsonify({"message": "Hello World!"}), 200
