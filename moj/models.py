@@ -1,4 +1,4 @@
-from app import db
+from moj import db
 import datetime
 
 class User(db.Model):
