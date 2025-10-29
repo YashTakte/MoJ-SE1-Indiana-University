@@ -13,13 +13,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Windows runners sometimes need this
       - name: Allow PowerShell scripts (Windows only)
         if: runner.os == 'Windows'
         shell: powershell
         run: Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned -Force
 
-      # ----- Install deps -----
+      # --- Install deps ---
       - name: Install dependencies (Windows)
         if: runner.os == 'Windows'
         run: |
@@ -28,18 +27,21 @@ jobs:
 
       - name: Install dependencies (macOS/Linux)
         if: runner.os != 'Windows'
+        env:
+          PIP_CACHE_DIR: /tmp/pip-cache
         run: |
-          python3 -m pip install -r requirements.txt
-          python3 -m pip install pytest pytest-flask
+          "/usr/bin/python3" -m pip install --upgrade pip
+          "/usr/bin/python3" -m pip install -r requirements.txt
+          "/usr/bin/python3" -m pip install pytest pytest-flask
 
-      # ----- Run tests -----
+      # --- Run tests ---
       - name: Run tests (Windows)
         if: runner.os == 'Windows'
         run: py -3.11 -m pytest -q
 
       - name: Run tests (macOS/Linux)
         if: runner.os != 'Windows'
-        run: python3 -m pytest -q
+        run: '"/usr/bin/python3" -m pytest -q'
 
   lint:
     name: Lint
@@ -47,20 +49,20 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # ----- Install flake8 -----
       - name: Install flake8 (Windows)
         if: runner.os == 'Windows'
         run: py -3.11 -m pip install flake8
 
       - name: Install flake8 (macOS/Linux)
         if: runner.os != 'Windows'
-        run: python3 -m pip install flake8
+        env:
+          PIP_CACHE_DIR: /tmp/pip-cache
+        run: '"/usr/bin/python3" -m pip install flake8'
 
-      # ----- Run flake8 -----
       - name: Run flake8 (Windows)
         if: runner.os == 'Windows'
         run: py -3.11 -m flake8 . --count --show-source --statistics
 
       - name: Run flake8 (macOS/Linux)
         if: runner.os != 'Windows'
-        run: python3 -m flake8 . --count --show-source --statistics
+        run: '"/usr/bin/python3" -m flake8 . --count --show-source --statistics'
