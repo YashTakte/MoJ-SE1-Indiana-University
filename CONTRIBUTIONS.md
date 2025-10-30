@@ -63,3 +63,24 @@
 * **Summary of Work:** Installed SQLAlchemy/Migrate, configured SQLite, defined the User and Joke models, generated the initial migration, and upgraded the DB.
 * **Evidence & Reflection:** In `migrations/versions/<hash>_create_user_and_joke_tables.py`, the `upgrade()` function applies schema changes (creates tables/columns/indexes). The `downgrade()` function reverses those changes to return the DB to the prior state.
 
+---
+#### ICE 8: Enforcing Quality (The Refactoring Workshop)
+* **Date:** 2025-10-29
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`
+
+* **Roles:**
+  * Repo Admin (git & env): `@github-shahshan`
+  * Dev Crew (code & tests): `@github-ytakte`, `@github-lelluri`
+  * Process Lead (CI & config): `@github-perezand`
+
+* **Summary of Work:** We refactored the app from a single `app.py` to a proper `moj/` package (`moj/__init__.py`, `moj/routes.py`, `moj/models.py`), removed `app.py`, moved `models.py` into `moj/`, fixed imports (`from moj import db`), added a “proof-of-life” test at `tests/test_routes.py`, and introduced a parallel **flake8** lint job in `.github/workflows/main.yml` alongside the **pytest** job. We resolved lint errors (E302/E305/E501/E122/W503) by formatting `__init__.py`, `routes.py`, `models.py`, and simplifying `moj/config.py`.
+
+* **Evidence:**
+  * **Feature branch/PR:** _ICE 8: Enforcing Quality_ -> `main`
+  * **CI runs:** both **Tests** and **Lint** jobs passing (Green ✅)
+  * **Changed files:** `moj/` package added, `.flake8` present, `tests/test_routes.py` added, `main.yml` updated with `test` and `lint` jobs
+
+* **Reflection (pytest vs flake8 - immediate value):**
+  * **flake8** gave **instant, cheap feedback** during the refactor (spacing/continuation/long-line errors surfaced before runtime), preventing noisy PRs and keeping the codebase consistent across teammates and OSes.  
+  * **pytest** validates behavior and catches regressions, but it only helps after the code runs.  
+  * **Conclusion:** For *immediate* value during this refactor, **flake8** helped us ship a clean, uniform package quickly; pytest remains essential for correctness as features grow.
