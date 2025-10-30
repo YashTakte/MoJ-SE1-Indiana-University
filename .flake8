@@ -2,7 +2,7 @@
 # F401: 'module' imported but unused
 # E722: do not use bare 'except'
 # W292: no newline at end of file
-ignore = F401, E722, W292
+ignore = F401, E722, W292, E402
 
 # Set max line length to a more modern 100
 max-line-length = 100
