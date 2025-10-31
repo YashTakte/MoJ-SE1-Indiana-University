@@ -84,3 +84,22 @@
   * **flake8** gave **instant, cheap feedback** during the refactor (spacing/continuation/long-line errors surfaced before runtime), preventing noisy PRs and keeping the codebase consistent across teammates and OSes.  
   * **pytest** validates behavior and catches regressions, but it only helps after the code runs.  
   * **Conclusion:** For *immediate* value during this refactor, **flake8** helped us ship a clean, uniform package quickly; pytest remains essential for correctness as features grow.
+ 
+ ---
+
+ #### HW 3 / A08: The Linter Audit
+* **Date:** 2025-11-01
+* **Team Members & Files Cleaned:**
+  * `moj/__init__.py`: @github-ntuhl
+  * `moj/config.py`: @github-lelluri
+  * `moj/routes.py`: @github-ytakte
+  * `tests/conftest.py`: @github-perezand
+  * `tests/test_models.py`: @github-shahshan
+* **Reflection Files Submitted:**
+  * ✅ reflections/lec4-@github-ntuhl.md
+  * ✅ reflections/lec4-@github-lelluri.md
+  * ✅ reflections/lec4-@github-ytakte.md
+  * ✅ reflections/lec4-@github-perezand.md
+  * ✅ reflections/lec4-@github-shahshan.md
+* **Summary of Work:** The team audited all Python files with flake8, fixed issues where needed, and documented reflections. We ignore E402 per instructor guidance to support intentional late imports that avoid circular dependencies. CI runs `lint` in parallel with `test`. The PR passed green on its first run.
+
