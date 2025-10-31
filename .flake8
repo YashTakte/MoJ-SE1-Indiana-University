@@ -1,5 +1,5 @@
 [flake8]
-# Per lecture + prof (E402): allow late imports to avoid circular deps
+
 ignore = F401, E722, W292, E402
 
 # Modern line length
