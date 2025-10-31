@@ -1,5 +1,7 @@
 # FA25-SE1-Team03-moj
 
+[![MoJ CI Pipeline](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/actions/workflows/main.yml/badge.svg)](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/actions/workflows/main.yml)
+
 # Team Members
 
 - Yash Takte (ytakte@iu.edu)
