@@ -1,4 +1,4 @@
-File assignments (to avoid collisions)
+**File assignments (to avoid collisions)**
   
 * `moj/__init__.py`: @github-ntuhl
 * `moj/config.py`: @github-lelluri
