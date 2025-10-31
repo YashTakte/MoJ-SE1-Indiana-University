@@ -88,7 +88,7 @@
  ---
 
  #### HW 3 / A08: The Linter Audit
-* **Date:** 2025-11-01
+* **Date:** 2025-10-30
 * **Team Members & Files Cleaned:**
   * `moj/__init__.py`: @github-ntuhl
   * `moj/config.py`: @github-lelluri
@@ -103,3 +103,8 @@
   * ✅ reflections/lec4-@github-shahshan.md
 * **Summary of Work:** The team audited all Python files with flake8, fixed issues where needed, and documented reflections. We ignore E402 per instructor guidance to support intentional late imports that avoid circular dependencies. CI runs `lint` in parallel with `test`. The PR passed green on its first run.
 
+---
+
+#### A09 - Project Cycle 1: The Foundation
+* **Date:** 2025-10-30
+* **Summary of Work:** Final quality check before Cycle 2. All tests and linting passed, CI green, ethics.md added.
