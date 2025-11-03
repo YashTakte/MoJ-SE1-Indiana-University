@@ -2,16 +2,20 @@ import os
 
 
 basedir = os.path.abspath(os.path.dirname(__file__))
+db_path = os.path.abspath(os.path.join(basedir, '..', 'moj.db'))
 
 
 class Config:
     """Set Flask configuration variables."""
-
-    # CRITICAL: Flask-WTF (forms) requires a SECRET_KEY
-    # This key is used to prevent CSRF attacks.
+    # Needed for Flask-WTF CSRF
     SECRET_KEY = os.environ.get('SECRET_KEY') or 'you-will-never-guess-this-secret'
 
-    # Database configuration
-    SQLALCHEMY_DATABASE_URI = os.environ.get('DATABASE_URL') or\
-        'sqlite:///' + os.path.join(basedir, '../moj.db')
+    # Optional, but handy during development
+    DEBUG = True
+    TESTING = False
+
+    SQLALCHEMY_DATABASE_URI = (
+        os.environ.get('DATABASE_URL')
+        or f"sqlite:///{db_path}"
+    )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
