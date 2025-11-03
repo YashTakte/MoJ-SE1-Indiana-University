@@ -1,4 +1,3 @@
-import sys
 from flask import Flask
 from moj.config import Config
 from flask_sqlalchemy import SQLAlchemy
@@ -10,7 +9,9 @@ app.config.from_object(Config)
 
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
-login = LoginManager(app)
-login.login_view = 'login'  # Tell flask-login which route to redirect to
 
-from moj import routes, models
+login = LoginManager(app)
+# Because your /login is a plain route (no blueprint):
+login.login_view = 'login'
+
+from moj import routes, models  # keep this last so app/db are defined first
