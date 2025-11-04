@@ -1,13 +1,9 @@
+# tests/test_auth.py
 from moj.models import User
 from moj import db
 
 
 def test_register_new_user(client):
-    """
-    GIVEN a client and a new user's details
-    WHEN the '/register' route is posted to (POST)
-    THEN the user is created and redirected to the login page.
-    """
     response = client.post(
         '/register',
         data={
@@ -18,7 +14,6 @@ def test_register_new_user(client):
         },
         follow_redirects=True,
     )
-
     assert response.status_code == 200
     assert b'Sign In' in response.data
     assert b'Congratulations' in response.data
@@ -31,11 +26,6 @@ def test_register_new_user(client):
 
 
 def test_login_and_logout_user(client, app):
-    """
-    GIVEN a client and a test user
-    WHEN the '/login' and '/logout' routes are used
-    THEN the user session is managed correctly.
-    """
     with app.app_context():
         user = User(username='testuser', email='test@example.com')
         user.set_password('testpassword')
@@ -59,12 +49,14 @@ def test_login_and_logout_user(client, app):
 
 
 def test_change_password(client, app):
+    # Create user
     with app.app_context():
         u = User(username='changepw', email='changepw@example.com')
         u.set_password('oldpass123')
         db.session.add(u)
         db.session.commit()
 
+    # Login with old password
     resp = client.post(
         '/login',
         data={'username': 'changepw', 'password': 'oldpass123'},
@@ -72,6 +64,7 @@ def test_change_password(client, app):
     )
     assert resp.status_code == 200
 
+    # Change to strong new password
     resp = client.post(
         '/change_password',
         data={
@@ -83,8 +76,10 @@ def test_change_password(client, app):
     )
     assert resp.status_code == 200
 
+    # Logout
     client.get('/logout', follow_redirects=True)
 
+    # Login with NEW password works
     resp = client.post(
         '/login',
         data={'username': 'changepw', 'password': 'VeryStrongPass123!'},
@@ -93,6 +88,7 @@ def test_change_password(client, app):
     assert resp.status_code == 200
     assert b'Home' in resp.data
 
+    # Login with OLD password fails
     client.get('/logout', follow_redirects=True)
     resp = client.post(
         '/login',
