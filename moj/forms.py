@@ -1,4 +1,6 @@
 # moj/forms.py
+import re
+
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, BooleanField, SubmitField
 from wtforms.validators import DataRequired, ValidationError, Email, EqualTo
@@ -18,7 +20,9 @@ class RegistrationForm(FlaskForm):
     username = StringField('Username', validators=[DataRequired()])
     email = StringField('Email', validators=[DataRequired(), Email()])
     password = PasswordField('Password', validators=[DataRequired()])
-    password2 = PasswordField('Repeat Password', validators=[DataRequired(), EqualTo('password')])
+    password2 = PasswordField(
+        'Repeat Password', validators=[DataRequired(), EqualTo('password')]
+    )
     submit = SubmitField('Register')
 
     def validate_username(self, username):
@@ -30,3 +34,28 @@ class RegistrationForm(FlaskForm):
         user = User.query.filter_by(email=email.data).first()
         if user is not None:
             raise ValidationError('Please use a different email address.')
+
+
+class ChangePasswordForm(FlaskForm):
+    """Form for changing password (A10)."""
+    old_password = PasswordField('Current Password', validators=[DataRequired()])
+    new_password = PasswordField('New Password', validators=[DataRequired()])
+    new_password2 = PasswordField(
+        'Repeat New Password',
+        validators=[DataRequired(), EqualTo('new_password')]
+    )
+    submit = SubmitField('Update Password')
+
+    # Extra credit (+2): complexity validator
+    def validate_new_password(self, new_password):
+        pwd = new_password.data or ""
+        if len(pwd) < 15:
+            raise ValidationError('Password must be at least 15 characters long.')
+        if not re.search(r'[0-9]', pwd):
+            raise ValidationError('Password must include at least one digit.')
+        if not re.search(r'[A-Z]', pwd):
+            raise ValidationError('Password must include at least one uppercase letter.')
+        if not re.search(r'[a-z]', pwd):
+            raise ValidationError('Password must include at least one lowercase letter.')
+        if not re.search(r'[!@#$%^&*(),.?":{}|<>_\-\[\]\\;/+=~`\'|]', pwd):
+            raise ValidationError('Password must include at least one symbol.')
