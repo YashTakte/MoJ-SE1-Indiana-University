@@ -49,8 +49,8 @@ class ChangePasswordForm(FlaskForm):
     # Extra credit (+2): complexity validator
     def validate_new_password(self, new_password):
         pwd = new_password.data or ""
-        if len(pwd) < 10:
-            raise ValidationError('Password must be at least 10 characters long.')
+        if len(pwd) < 15:
+            raise ValidationError('Password must be at least 15 characters long.')
         if not re.search(r'[0-9]', pwd):
             raise ValidationError('Password must include at least one digit.')
         if not re.search(r'[A-Z]', pwd):
