@@ -6,24 +6,23 @@ def test_register_new_user(client):
     """
     GIVEN a client and a new user's details
     WHEN the '/register' route is posted to (POST)
-    THEN check that the user is created in the database and they are
-            redirected to the login page.
+    THEN the user is created and redirected to the login page.
     """
-    # 1. Post the form data to the register route
-    response = client.post('/register', data={
-        'username': 'newuser',
-        'email': 'new@example.com',
-        'password': 'password123',
-        'password2': 'password123'
-    }, follow_redirects=True)  # <-- 'follow_redirects' is key!
+    response = client.post(
+        '/register',
+        data={
+            'username': 'newuser',
+            'email': 'new@example.com',
+            'password': 'password123',
+            'password2': 'password123',
+        },
+        follow_redirects=True,
+    )
 
-    # 2. Check the response
     assert response.status_code == 200
-    # Check that we were redirected to the login page
     assert b'Sign In' in response.data
-    assert b'Congratulations' in response.data  # Check for flash message
+    assert b'Congratulations' in response.data
 
-    # 3. Check the database
     user = User.query.filter_by(username='newuser').first()
     assert user is not None
     assert user.email == 'new@example.com'
@@ -33,32 +32,97 @@ def test_register_new_user(client):
 
 def test_login_and_logout_user(client, app):
     """
-    GCIVEN a client and a test user
+    GIVEN a client and a test user
     WHEN the '/login' and '/logout' routes are used
-    THEN check that the user session is managed correctly.
+    THEN the user session is managed correctly.
     """
-    # --- Create a test user in the database ---
-    # We need a user to log in *with*
     with app.app_context():
         user = User(username='testuser', email='test@example.com')
         user.set_password('testpassword')
         db.session.add(user)
         db.session.commit()
 
-    # --- Test Login ---
-    response = client.post('/login', data={
-        'username': 'testuser',
-        'password': 'testpassword'
-    }, follow_redirects=True)
-
+    response = client.post(
+        '/login',
+        data={'username': 'testuser', 'password': 'testpassword'},
+        follow_redirects=True,
+    )
     assert response.status_code == 200
-    assert b'Home' in response.data  # Redirected to index
-    assert b'Sign In' not in response.data  # Login link is gone
-    assert b'Logout' in response.data  # Logout link appears
+    assert b'Home' in response.data
+    assert b'Sign In' not in response.data
+    assert b'Logout' in response.data
 
-    # --- Test Logout ---
     response = client.get('/logout', follow_redirects=True)
-
     assert response.status_code == 200
-    assert b'Sign In' in response.data  # Redirected to login
-    assert b'Logout' not in response.data  # Logout link is gone
+    assert b'Sign In' in response.data
+    assert b'Logout' not in response.data
+
+
+def test_change_password(client, app):
+    with app.app_context():
+        u = User(username='changepw', email='changepw@example.com')
+        u.set_password('oldpass123')
+        db.session.add(u)
+        db.session.commit()
+
+    resp = client.post(
+        '/login',
+        data={'username': 'changepw', 'password': 'oldpass123'},
+        follow_redirects=True,
+    )
+    assert resp.status_code == 200
+
+    resp = client.post(
+        '/change_password',
+        data={
+            'old_password': 'oldpass123',
+            'new_password': 'VeryStrongPass123!',
+            'new_password2': 'VeryStrongPass123!',
+        },
+        follow_redirects=True,
+    )
+    assert resp.status_code == 200
+
+    client.get('/logout', follow_redirects=True)
+
+    resp = client.post(
+        '/login',
+        data={'username': 'changepw', 'password': 'VeryStrongPass123!'},
+        follow_redirects=True,
+    )
+    assert resp.status_code == 200
+    assert b'Home' in resp.data
+
+    client.get('/logout', follow_redirects=True)
+    resp = client.post(
+        '/login',
+        data={'username': 'changepw', 'password': 'oldpass123'},
+        follow_redirects=True,
+    )
+    assert b'Invalid username or password' in resp.data
+
+
+def test_change_password_rejects_weak_password(client, app):
+    with app.app_context():
+        u = User(username='weak', email='weak@example.com')
+        u.set_password('OldPassword123!')
+        db.session.add(u)
+        db.session.commit()
+
+    client.post(
+        '/login',
+        data={'username': 'weak', 'password': 'OldPassword123!'},
+        follow_redirects=True,
+    )
+
+    resp = client.post(
+        '/change_password',
+        data={
+            'old_password': 'OldPassword123!',
+            'new_password': 'short',
+            'new_password2': 'short',
+        },
+        follow_redirects=True,
+    )
+    assert resp.status_code == 200
+    assert b'Password must be at least 15 characters long' in resp.data
