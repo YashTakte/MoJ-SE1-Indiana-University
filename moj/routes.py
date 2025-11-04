@@ -1,10 +1,9 @@
 # moj/routes.py
-from moj import app
-from flask import render_template, redirect, url_for, request, abort, flash
+from moj import app, db
+from flask import render_template, redirect, url_for, flash
 from flask_login import login_user, logout_user, current_user, login_required
-from moj.models import User, Joke
-from moj import db
-from moj.forms import LoginForm, RegistrationForm
+from moj.models import User
+from moj.forms import LoginForm, RegistrationForm, ChangePasswordForm
 
 
 @app.route('/')
@@ -44,6 +43,22 @@ def register():
         flash('Congratulations, you are now a registered user!')
         return redirect(url_for('login'))
     return render_template('register.html', title='Register', form=form)
+
+
+@app.route('/change_password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    form = ChangePasswordForm()
+    if form.validate_on_submit():
+        if not current_user.check_password(form.old_password.data):
+            flash('Current password is incorrect.')
+            return redirect(url_for('change_password'))
+
+        current_user.set_password(form.new_password.data)
+        db.session.commit()
+        flash('Your password has been updated.')
+        return redirect(url_for('index'))
+    return render_template('change_password.html', title='Change Password', form=form)
 
 
 @app.route('/logout')
