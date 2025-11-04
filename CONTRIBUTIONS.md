@@ -108,3 +108,19 @@
 #### A09 - Project Cycle 1: The Foundation
 * **Date:** 2025-10-30
 * **Summary of Work:** Final quality check before Cycle 2. All tests and linting passed, CI green, ethics.md added.
+
+---
+
+#### ICE 9: The "Front Door" (User Registration & Login)
+* **Date:** 2025-11-03
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Roles:**
+  * Repo Admin: `@github-ytakte`
+  * Process Lead: `@github-shahshan`
+  * Dev Crew (Backend): `@github-ntuhl`, `@github-perezand`
+  * Dev Crew (Frontend): `@github-lelluri`
+* **Summary of Work:** Installed `flask-wtf`, `flask-login`, and `email_validator`; updated `requirements.txt`. Added `LoginForm` and `RegistrationForm` in `moj/forms.py`, implemented `/login` and `/register` POST logic in `moj/routes.py`, created Jinja templates, and protected `/` with `@login_required`. Ran `flask db migrate`/`flask db upgrade`.
+* **Evidence & Reflection:**  
+  **Q:** What is the purpose of `form.validate_on_submit()` and what two things does it check?  
+  **A:** It returns `True` only on an HTTP **POST** when (1) the **CSRF token** is valid and (2) all **field validators** pass (e.g., `DataRequired`, `Email`, `EqualTo`).
+

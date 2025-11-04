@@ -1,18 +1,17 @@
 from flask import Flask
+from moj.config import Config
 from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
+from flask_login import LoginManager
 
-db = SQLAlchemy()
+app = Flask(__name__, template_folder='../templates')
+app.config.from_object(Config)
 
+db = SQLAlchemy(app)
+migrate = Migrate(app, db)
 
-def create_app() -> Flask:
-    app = Flask(__name__)
-    app.config.from_object("moj.config.Config")
-    db.init_app(app)
+login = LoginManager(app)
+# Because your /login is a plain route (no blueprint):
+login.login_view = 'login'
 
-    from .routes import bp
-    app.register_blueprint(bp)
-
-    return app
-
-
-app = create_app()
+from moj import routes, models  # keep this last so app/db are defined first
