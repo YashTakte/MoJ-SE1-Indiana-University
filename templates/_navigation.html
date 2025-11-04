@@ -1,12 +1,12 @@
-<nav>
-  <a href="{{ url_for('index') }}">Home</a>
-
+<nav style="margin-bottom:1rem;">
   {% if current_user.is_anonymous %}
-    <a href="{{ url_for('login') }}">Login</a>
+    <a href="{{ url_for('index') }}">Home</a> |
+    <a href="{{ url_for('login') }}">Login</a> |
     <a href="{{ url_for('register') }}">Register</a>
   {% else %}
-    <a href="{{ url_for('change_password') }}">Change Password</a>
+    <a href="{{ url_for('index') }}">Home</a> |
+    <a href="{{ url_for('change_password') }}">Change Password</a> |
     <a href="{{ url_for('logout') }}">Logout</a>
-    <span>(Logged in as: {{ current_user.username }})</span>
+    <span style="margin-left:0.5rem;">| Logged in as: {{ current_user.username }}</span>
   {% endif %}
 </nav>
