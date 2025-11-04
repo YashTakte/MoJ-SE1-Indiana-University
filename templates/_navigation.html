@@ -7,8 +7,7 @@
     <a href="{{ url_for('index') }}">Home</a> |
     <a href="{{ url_for('change_password') }}">Change Password</a> |
     <a href="{{ url_for('logout') }}">Logout</a>
-    <div style="margin-top:0.25rem; margin-left:0.5rem;">
-      Logged in as: {{ current_user.username }}
-    </div>
+    <br>
+    <span style="margin-left:0.5rem;">Logged in as: {{ current_user.username }}</span>
   {% endif %}
 </nav>
