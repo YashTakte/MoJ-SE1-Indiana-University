@@ -4,6 +4,8 @@ import re
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, BooleanField, SubmitField
 from wtforms.validators import DataRequired, ValidationError, Email, EqualTo
+from wtforms import TextAreaField
+from wtforms.validators import Length
 from moj.models import User
 
 
@@ -59,12 +61,6 @@ class ChangePasswordForm(FlaskForm):
             raise ValidationError('Password must include at least one lowercase letter.')
         if not re.search(r'[!@#$%^&*(),.?":{}|<>_\-\[\]\\;/+=~`\'|]', pwd):
             raise ValidationError('Password must include at least one symbol.')
-
-# *** APPEND TO moj/forms.py ***
-# *** PEP 8 ***
-# says these lines should be moved to the top or integrated with existing  statements
-from wtforms import TextAreaField
-from wtforms.validators import Length
 
 
 class JokeForm(FlaskForm):
