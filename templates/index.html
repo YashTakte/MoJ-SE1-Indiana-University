@@ -1,11 +1,14 @@
 <!doctype html>
 <title>Home</title>
+
 {% include '_navigation.html' %}
 
 <h1>Hello, {{ current_user.username }}!</h1>
+<p>You are logged in.</p>
 
 <p>
-  <a href="{{ url_for('submit_joke') }}">Submit a New Joke</a> |
+  <a href="{{ url_for('submit_joke') }}">Submit a New Joke</a>
+  |
   <a href="{{ url_for('profile', username=current_user.username) }}">My Profile</a>
 </p>
 
