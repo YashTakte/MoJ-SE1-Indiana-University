@@ -59,3 +59,17 @@ class ChangePasswordForm(FlaskForm):
             raise ValidationError('Password must include at least one lowercase letter.')
         if not re.search(r'[!@#$%^&*(),.?":{}|<>_\-\[\]\\;/+=~`\'|]', pwd):
             raise ValidationError('Password must include at least one symbol.')
+
+# *** APPEND TO moj/forms.py ***
+# *** PEP 8 ***
+# says these lines should be moved to the top or integrated with existing  statements
+from wtforms import TextAreaField
+from wtforms.validators import Length
+
+
+class JokeForm(FlaskForm):
+    """Form for submitting a new joke."""
+    body = TextAreaField('Joke Body', validators=[
+        DataRequired(), Length(min=1, max=280)])
+    submit = SubmitField('Submit Joke')
+
