@@ -87,6 +87,15 @@ def profile(username):
     return render_template('profile.html', user=user, jokes=jokes)
 
 
+@app.route('/logout')
+@login_required
+def logout():
+    """Logs the current user out and sends them to the login page."""
+    logout_user()
+    flash('You have been logged out.')
+    return redirect(url_for('login'))
+
+
 @app.route('/staff_lounge')
 @login_required
 def staff_lounge():
