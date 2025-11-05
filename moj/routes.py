@@ -82,9 +82,7 @@ def profile(username):
     """
     Shows a user's profile page, complete with their jokes.
     """
-    # 1) user or 404
     user = User.query.filter_by(username=username).first_or_404()
-    # 2) only their jokes, newest first
     jokes = Joke.query.filter_by(author=user).order_by(Joke.timestamp.desc()).all()
-    # 3) render
     return render_template('profile.html', user=user, jokes=jokes)
+
