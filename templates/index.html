@@ -1,11 +1,14 @@
 <!doctype html>
 <title>Home</title>
 {% include '_navigation.html' %}
+
 <h1>Hello, {{ current_user.username }}!</h1>
+
 <p>
   <a href="{{ url_for('submit_joke') }}">Submit a New Joke</a> |
   <a href="{{ url_for('profile', username=current_user.username) }}">My Profile</a>
 </p>
+
 {% with messages = get_flashed_messages() %}
   {% if messages %}
     <div style="background:#e6f7ff;border:1px solid #91D5FF;padding:8px 12px;margin:10px 0;border-radius:6px;">
@@ -15,7 +18,9 @@
     </div>
   {% endif %}
 {% endwith %}
+
 <hr>
+
 <h2>Joke Feed:</h2>
 {% for joke in jokes %}
   <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
@@ -25,9 +30,7 @@
           {{ joke.author.username }}
         </a>
       </strong>
-      <span style="color: #888;">
-        (on {{ joke.timestamp.strftime('%Y-%m-%d') }})
-      </span>
+      <span style="color: #888;">(on {{ joke.timestamp.strftime('%Y-%m-%d') }})</span>
     </p>
     <p>{{ joke.body }}</p>
   </div>
