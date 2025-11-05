@@ -130,7 +130,7 @@
 * **Date:** 2025-11-XX
 * **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
 * **Individual PRs:**
-  * @github-ytakte: 
+  * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/18 
   * @github-shahshan: 
   * @github-lelluri: 
   * @github-perezand:
