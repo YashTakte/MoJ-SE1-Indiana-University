@@ -134,7 +134,7 @@
   * @github-shahshan: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/23
   * @github-lelluri: 
   * @github-perezand:
-  * @github-ntuhl: 
+  * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/20
 * **"Team Best" Selection:**
 * **Chosen PR:** 
 * **Justification:** Cleanest implementation; passed all unit tests (pytest) and linting (flake8); correct route protection with @login_required; clear flash messages; strong form validation; and extra credit password-complexity validator (validate_new_password) meeting all rules (length ≥15, digit, uppercase, lowercase, symbol).
