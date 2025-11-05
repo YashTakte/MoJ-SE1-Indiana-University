@@ -85,4 +85,3 @@ def profile(username):
     user = User.query.filter_by(username=username).first_or_404()
     jokes = Joke.query.filter_by(author=user).order_by(Joke.timestamp.desc()).all()
     return render_template('profile.html', user=user, jokes=jokes)
-
