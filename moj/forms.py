@@ -68,4 +68,3 @@ class JokeForm(FlaskForm):
     body = TextAreaField('Joke Body', validators=[
         DataRequired(), Length(min=1, max=280)])
     submit = SubmitField('Submit Joke')
-
