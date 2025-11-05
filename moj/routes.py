@@ -85,3 +85,17 @@ def profile(username):
     user = User.query.filter_by(username=username).first_or_404()
     jokes = Joke.query.filter_by(author=user).order_by(Joke.timestamp.desc()).all()
     return render_template('profile.html', user=user, jokes=jokes)
+
+
+@app.route('/staff_lounge')
+@login_required
+def staff_lounge():
+    # You can swap to render_template('staff_lounge.html') later
+    return "Staff Lounge (Coming Soon!)"
+
+
+@app.route('/admin')
+@login_required
+def admin_panel():
+    # You can swap to render_template('admin_panel.html') later
+    return "Admin Panel (Coming Soon!)"
