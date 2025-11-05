@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>User Profile: {{ user.username }}</h1>
+    <p>Email: {{ user.email }}</p>
+    <p>Role: {{ user.role }}</p>
+
+    <hr>
+
+    <h2>Jokes by {{ user.username }}:</h2>
+
+    {% for joke in jokes %}
+        <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+            <p>
+                <strong>{{ joke.author.username }}</strong> 
+                <span style="color: #888;">(on {{ joke.timestamp.strftime('%Y-%m-%d') }})</span>
+            </p>
+            <p>{{ joke.body }}</p>
+        </div>
+    {% else %}
+        <p>{{ user.username }} has not submitted any jokes yet.</p>
+    {% endfor %}
+
+{% endblock %}
