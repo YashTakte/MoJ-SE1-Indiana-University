@@ -1,24 +1,25 @@
 <!doctype html>
 <title>Register</title>
+
+{% include '_navigation.html' %}
+
 <h1>Register</h1>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    <div style="background:#e6f7ff;border:1px solid #91d5ff;padding:8px 12px;margin:10px 0;border-radius:6px;">
+      {% for message in messages %}
+        <div>{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
 <form action="" method="post" novalidate>
   {{ form.hidden_tag() }}
-  <p>
-    {{ form.username.label }}<br>
-    {{ form.username(size=32) }}
-  </p>
-  <p>
-    {{ form.email.label }}<br>
-    {{ form.email(size=64) }}
-  </p>
-  <p>
-    {{ form.password.label }}<br>
-    {{ form.password(size=32) }}
-  </p>
-  <p>
-    {{ form.password2.label }}<br>
-    {{ form.password2(size=32) }}
-  </p>
+  <p>{{ form.username.label }}<br>{{ form.username(size=32) }}</p>
+  <p>{{ form.email.label }}<br>{{ form.email(size=32) }}</p>
+  <p>{{ form.password.label }}<br>{{ form.password(size=32) }}</p>
+  <p>{{ form.password2.label }}<br>{{ form.password2(size=32) }}</p>
   <p>{{ form.submit() }}</p>
 </form>
-<p>Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>

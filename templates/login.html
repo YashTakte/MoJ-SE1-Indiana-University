@@ -1,14 +1,17 @@
 <!doctype html>
 <title>Sign In</title>
+
+{% include '_navigation.html' %}
+
 <h1>Sign In</h1>
 
 {% with messages = get_flashed_messages() %}
   {% if messages %}
-    <ul class="flashes">
+    <div style="background:#e6f7ff;border:1px solid #91d5ff;padding:8px 12px;margin:10px 0;border-radius:6px;">
       {% for message in messages %}
-        <li>{{ message }}</li>
+        <div>{{ message }}</div>
       {% endfor %}
-    </ul>
+    </div>
   {% endif %}
 {% endwith %}
 

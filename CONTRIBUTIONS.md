@@ -124,3 +124,17 @@
   **Q:** What is the purpose of `form.validate_on_submit()` and what two things does it check?  
   **A:** It returns `True` only on an HTTP **POST** when (1) the **CSRF token** is valid and (2) all **field validators** pass (e.g., `DataRequired`, `Email`, `EqualTo`).
 
+---
+
+#### HW 4: Change Password Feature (Team Best) 
+* **Date:** 2025-11-XX
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Individual PRs:**
+  * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/21
+  * @github-shahshan: 
+  * @github-lelluri: 
+  * @github-perezand:
+  * @github-ntuhl: 
+* **"Team Best" Selection:**
+* **Chosen PR:** 
+* **Justification:** Cleanest implementation; passed all unit tests (pytest) and linting (flake8); correct route protection with @login_required; clear flash messages; strong form validation; and extra credit password-complexity validator (validate_new_password) meeting all rules (length ≥15, digit, uppercase, lowercase, symbol).
