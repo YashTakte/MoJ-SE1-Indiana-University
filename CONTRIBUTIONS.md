@@ -133,7 +133,7 @@
   * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/21
   * @github-shahshan: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/23
   * @github-lelluri: 
-  * @github-perezand:
+  * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/22
   * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/20
 * **"Team Best" Selection:**
 * **Chosen PR:** 
