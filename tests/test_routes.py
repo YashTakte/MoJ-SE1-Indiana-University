@@ -77,3 +77,55 @@ def test_cannot_edit_others_joke(client, app):
         from moj.models import Joke
         j2 = Joke.query.get(joke_id)
         assert j2.body == 'do not touch'
+
+
+def test_delete_joke(client, app):
+    with app.app_context():
+        from moj import db
+        from moj.models import User, Joke
+        u = User(username='bob', email='bob@example.com')
+        u.set_password('pw12345')
+        db.session.add(u)
+        db.session.commit()
+
+    client.post('/login', data={'username': 'bob', 'password': 'pw12345'}, follow_redirects=True)
+
+    with app.app_context():
+        from moj.models import User, Joke
+        bob = User.query.filter_by(username='bob').first()
+        j = Joke(body='will be deleted', author=bob)
+        db.session.add(j)
+        db.session.commit()
+        joke_id = j.id
+
+    resp = client.post(f'/delete_joke/{joke_id}', follow_redirects=True)
+    assert resp.status_code == 200
+
+    with app.app_context():
+        from moj.models import Joke
+        assert Joke.query.get(joke_id) is None
+
+
+def test_cannot_delete_others_joke(client, app):
+    with app.app_context():
+        from moj import db
+        from moj.models import User, Joke
+        u1 = User(username='owner2', email='owner2@example.com')
+        u1.set_password('pass1')
+        u2 = User(username='nope', email='nope@example.com')
+        u2.set_password('pass2')
+        db.session.add_all([u1, u2])
+        db.session.commit()
+        j = Joke(body='mine only', author=u1)
+        db.session.add(j)
+        db.session.commit()
+        joke_id = j.id
+
+    client.post('/login', data={'username': 'nope', 'password': 'pass2'}, follow_redirects=True)
+
+    resp = client.post(f'/delete_joke/{joke_id}', follow_redirects=True)
+    assert resp.status_code == 403
+
+    with app.app_context():
+        from moj.models import Joke
+        assert Joke.query.get(joke_id) is not None
