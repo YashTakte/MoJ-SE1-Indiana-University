@@ -151,3 +151,20 @@
 * **Summary of Work:** Created a dynamic route `/profile/<username>` that loads a specific user and only their jokes; added `profile.html` to render the filtered list; updated `_navigation.html` with My Profile / Staff Lounge Admin links and made author names on `index.html` clickable to their profile pages.
 * **Evidence & Reflection:** In the `profile` route we used `User.query.filter_by(username=username).first_or_404()`.
 `first_or_404()` returns the first matching record or immediately raises a 404 HTTP error if none exists. This is better than `.first()` because it (1) avoids `None` handling and template crashes, (2) returns the correct RESTful status code for a missing user, and (3) keeps the route logic and tests simpler and safer.
+
+---
+
+#### HW 5: Edit and Delete Jokes (Team Best)
+* **Date:** 2025-XX-XX
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+
+* **Individual PRs (Required for individual credit):**
+  * @github-ytakte: 
+  * @github-shahshan: 
+  * @github-lelluri:
+  * @github-perezand: 
+  * @github-ntuhl:  
+
+* **"Team Best" Selection:**
+    * **Chosen PR:** 
+    * **Justification:** Clean AuthZ (`abort(403)` if `joke.author != current_user`), proper GET pre-population, POST-only Delete route, and comprehensive tests (`test_edit_joke`, `test_cannot_edit_others_joke`, `test_delete_joke`, `test_cannot_delete_others_joke`) all passing (11/11). Addressed style issues (PEP 8) and SQLAlchemy 2.0 warnings via `db.session.get(...)`. Extra credit challenge (Delete) fully implemented and tested.
