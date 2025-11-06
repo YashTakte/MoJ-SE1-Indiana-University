@@ -113,6 +113,18 @@ def edit_joke(joke_id):
     return render_template('edit_joke.html', title='Edit Joke', form=form, joke=joke)
 
 
+@app.route('/delete_joke/<int:joke_id>', methods=['POST'])
+@login_required
+def delete_joke(joke_id):
+    joke = Joke.query.get_or_404(joke_id)
+    if joke.author != current_user:
+        abort(403)
+    db.session.delete(joke)
+    db.session.commit()
+    flash('Joke deleted.')
+    return redirect(url_for('profile', username=current_user.username))
+
+
 @app.route('/staff_lounge')
 @login_required
 def staff_lounge():
