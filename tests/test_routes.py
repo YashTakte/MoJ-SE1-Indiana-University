@@ -63,7 +63,7 @@ def test_cannot_edit_others_joke(client, app):
     # Setup: two users; intruder tries to edit owner's joke
     with app.app_context():
         owner = _create_user("owner", "owner@example.com", "passA123")
-        intruder = _create_user("intruder", "intruder@example.com", "passB123")
+        _create_user("intruder", "intruder@example.com", "passB123")
         j = _create_joke(owner, "do not touch")
         joke_id = j.id
 
@@ -101,7 +101,7 @@ def test_delete_joke(client, app):
 def test_cannot_delete_others_joke(client, app):
     with app.app_context():
         owner = _create_user("owner2", "owner2@example.com", "pass1")
-        attacker = _create_user("nope", "nope@example.com", "pass2")
+        _create_user("nope", "nope@example.com", "pass2")
         j = _create_joke(owner, "mine only")
         joke_id = j.id
 
