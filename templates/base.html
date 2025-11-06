@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-t-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if title %}{{ title }} - MoJ{% else %}MoJ{% endif %}</title>
     <style>
-      body { font-family: sans-serif; margin: 2em; }
-      nav { background: #f0f0f0; padding: 1em; }
-      nav a { margin-right: 1em; }
-      .flash { background: #cee5F5; padding: 1em; margin: 1em 0; }
+      body { font-family: sans-serif; margin: 2rem; }
+      nav { background: #f0f0f0; padding: 1rem; }
+      nav a { margin-right: 1rem; }
+      .flash { background: #cee5f5; padding: 0.8rem 1rem; margin: 1rem 0; border-radius: 6px; }
     </style>
   </head>
   <body>
@@ -16,16 +16,15 @@
     <hr>
 
     {% with messages = get_flashed_messages() %}
-    {% if messages %}
-    <ul class="flash">
-      {% for message in messages %}
-      <li>{{ message }}</li>
-      {% endfor %}
-    </ul>
-    {% endif %}
+      {% if messages %}
+        <div class="flash">
+          {% for message in messages %}
+            <div>{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
     {% endwith %}
 
     {% block content %}{% endblock %}
-
   </body>
 </html>

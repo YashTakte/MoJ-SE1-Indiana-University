@@ -1,19 +1,7 @@
-<!doctype html>
-<title>Sign In</title>
+{% extends "base.html" %}
 
-{% include '_navigation.html' %}
-
+{% block content %}
 <h1>Sign In</h1>
-
-{% with messages = get_flashed_messages() %}
-  {% if messages %}
-    <div style="background:#e6f7ff;border:1px solid #91d5ff;padding:8px 12px;margin:10px 0;border-radius:6px;">
-      {% for message in messages %}
-        <div>{{ message }}</div>
-      {% endfor %}
-    </div>
-  {% endif %}
-{% endwith %}
 
 <form action="" method="post" novalidate>
   {{ form.hidden_tag() }}
@@ -28,4 +16,6 @@
   <p>{{ form.remember_me() }} {{ form.remember_me.label }}</p>
   <p>{{ form.submit() }}</p>
 </form>
+
 <p>New user? <a href="{{ url_for('register') }}">Register here</a></p>
+{% endblock %}
