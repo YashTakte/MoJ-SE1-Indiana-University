@@ -127,7 +127,7 @@
 ---
 
 #### HW 4: Change Password Feature (Team Best) 
-* **Date:** 2025-11-XX
+* **Date:** 2025-11-04
 * **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
 * **Individual PRs:**
   * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/21
@@ -138,3 +138,16 @@
 * **"Team Best" Selection:**
   * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/21
   * **Justification:** Cleanest implementation; passed all unit tests (pytest) and linting (flake8); correct route protection with @login_required; clear flash messages; strong form validation; and extra credit password-        complexity validator (validate_new_password) meeting all rules (length ≥15, digit, uppercase, lowercase, symbol).
+
+ ---
+
+ #### ICE 10: The "Profile Page" (A Filtered Read)
+* **Date:** 2025-11-05
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Roles:**
+    * Repo Admin: `@github-lelluri`
+    * Process Lead: `@github-ntuhl`
+    * Dev Crew: `@github-ytakte`, `@github-perezand`
+* **Summary of Work:** Created a dynamic route `/profile/<username>` that loads a specific user and only their jokes; added `profile.html` to render the filtered list; updated `_navigation.html` with My Profile / Staff Lounge Admin links and made author names on `index.html` clickable to their profile pages.
+* **Evidence & Reflection:** In the `profile` route we used `User.query.filter_by(username=username).first_or_404()`.
+`first_or_404()` returns the first matching record or immediately raises a 404 HTTP error if none exists. This is better than `.first()` because it (1) avoids `None` handling and template crashes, (2) returns the correct RESTful status code for a missing user, and (3) keeps the route logic and tests simpler and safer.
