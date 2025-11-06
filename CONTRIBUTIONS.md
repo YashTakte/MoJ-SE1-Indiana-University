@@ -147,7 +147,7 @@
 * **Roles:**
     * Repo Admin: `@github-lelluri`
     * Process Lead: `@github-ntuhl`
-    * Dev Crew: `@github-ytakte`, `@github-perezand`
+    * Dev Crew: `@github-ytakte`, `@github-perezand`, `@github-shahshan`
 * **Summary of Work:** Created a dynamic route `/profile/<username>` that loads a specific user and only their jokes; added `profile.html` to render the filtered list; updated `_navigation.html` with My Profile / Staff Lounge Admin links and made author names on `index.html` clickable to their profile pages.
 * **Evidence & Reflection:** In the `profile` route we used `User.query.filter_by(username=username).first_or_404()`.
 `first_or_404()` returns the first matching record or immediately raises a 404 HTTP error if none exists. This is better than `.first()` because it (1) avoids `None` handling and template crashes, (2) returns the correct RESTful status code for a missing user, and (3) keeps the route logic and tests simpler and safer.
