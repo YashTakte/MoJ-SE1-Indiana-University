@@ -19,6 +19,11 @@
             {% if joke.author == current_user %}
                 <p><a href="{{ url_for('edit_joke', joke_id=joke.id) }}">Edit Joke</a></p>
             {% endif %}
+            {% if joke.author == current_user %}
+                <form action="{{ url_for('delete_joke', joke_id=joke.id) }}" method="POST" style="display:inline;">
+                   <input type="submit" value="Delete This Joke" onclick="return confirm('Are you sure?');">
+                </form>
+            {% endif %}
         </div>
     {% else %}
         <p>{{ user.username }} has not submitted any jokes yet.</p>
