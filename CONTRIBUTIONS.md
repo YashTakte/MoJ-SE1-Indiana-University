@@ -160,7 +160,7 @@
 
 * **Individual PRs (Required for individual credit):**
   * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/31 
-  * @github-shahshan: 
+  * @github-shahshan: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/29 
   * @github-lelluri:
   * @github-perezand: 
   * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/27 
