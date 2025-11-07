@@ -159,7 +159,7 @@
 * **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
 
 * **Individual PRs (Required for individual credit):**
-  * @github-ytakte: 
+  * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/31 
   * @github-shahshan: 
   * @github-lelluri:
   * @github-perezand: 
