@@ -1,14 +1,14 @@
 from moj import db, login
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
-import datetime
+from datetime import datetime, UTC
 
 
 # This "user_loader" callback is used to reload the user object
 # from the user ID stored in the session.
 @login.user_loader
-def load_user(id):
-    return User.query.get(int(id))
+def load_user(id: str):
+    return db.session.get(User, int(id))
 
 
 class User(UserMixin, db.Model):
@@ -36,7 +36,7 @@ class User(UserMixin, db.Model):
 class Joke(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     body = db.Column(db.String(280), nullable=False)
-    timestamp = db.Column(db.DateTime, index=True, default=datetime.datetime.utcnow)
+    timestamp = db.Column(db.DateTime, index=True, default=lambda: datetime.now(UTC))
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
 
     def __repr__(self):
