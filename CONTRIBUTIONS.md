@@ -155,7 +155,7 @@
 ---
 
 #### HW 5: Edit and Delete Jokes (Team Best)
-* **Date:** 2025-XX-XX
+* **Date:** 2025-11-07
 * **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
 
 * **Individual PRs (Required for individual credit):**
