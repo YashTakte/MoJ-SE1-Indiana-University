@@ -163,7 +163,7 @@
   * @github-shahshan: 
   * @github-lelluri:
   * @github-perezand: 
-  * @github-ntuhl:  
+  * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/27 
 
 * **"Team Best" Selection:**
     * **Chosen PR:** 
