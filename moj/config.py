@@ -6,6 +6,7 @@ load_dotenv()
 basedir = os.path.abspath(os.path.dirname(__file__))
 # db_path = os.path.join(basedir, "../moj.db")
 
+
 class Config:
     DEBUG = True
     TESTING = False
