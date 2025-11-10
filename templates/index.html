@@ -33,9 +33,9 @@
       {% endif %}
 
       {% if joke.author == current_user %}
-        <a href="{{ url_for('edit_joke', joke_id=joke.id) }}">📝</a>
+        <a href="{{ url_for('edit_joke', joke_id=joke.id) }}">Edit Joke</a>
       {% elif current_user.role == 'admin' %}
-        <a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">📝</a>
+        <a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">Edit Joke</a>
       {% endif %}
     </div>
   {% else %}
