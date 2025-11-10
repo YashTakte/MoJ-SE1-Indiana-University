@@ -12,6 +12,7 @@
         <span style="color:red;">[{{ error }}]</span>
       {% endfor %}
     </p>
+    {% block admin_content %}{% endblock %}
     <p>{{ form.submit(value="Update Joke") }}</p>
   </form>
 

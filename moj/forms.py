@@ -68,3 +68,11 @@ class JokeForm(FlaskForm):
     body = TextAreaField('Joke Body', validators=[
         DataRequired(), Length(min=1, max=280)])
     submit = SubmitField('Submit Joke')
+
+
+class AdminJokeForm(JokeForm):
+    """Admin edit form extends JokeForm with a justification field."""
+    justification = TextAreaField(
+        'Admin Justification',
+        validators=[DataRequired(), Length(min=5, max=256)]
+    )

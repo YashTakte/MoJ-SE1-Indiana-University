@@ -3,7 +3,7 @@ from moj import app, db
 from flask import render_template, redirect, url_for, request, abort, flash
 from flask_login import login_user, logout_user, current_user, login_required
 from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm, ChangePasswordForm, JokeForm
+from moj.forms import LoginForm, RegistrationForm, ChangePasswordForm, JokeForm, AdminJokeForm
 
 
 @app.route('/')
