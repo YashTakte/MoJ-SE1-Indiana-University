@@ -1,40 +1,47 @@
 # moj/routes.py
-from moj import app, db
 from flask import render_template, redirect, url_for, request, abort, flash
 from flask_login import login_user, logout_user, current_user, login_required
+
+from moj import app, db
 from moj.models import User, Joke
-from moj.forms import LoginForm, RegistrationForm, ChangePasswordForm, JokeForm
+from moj.forms import (
+    LoginForm,
+    RegistrationForm,
+    ChangePasswordForm,
+    JokeForm,
+    AdminJokeForm,
+)
 
 
-@app.route('/')
-@app.route('/index')
+@app.route("/")
+@app.route("/index")
 @login_required
 def index():
     """Renders the main index.html page with a feed of jokes."""
     jokes_list = Joke.query.order_by(Joke.timestamp.desc()).all()
-    return render_template('index.html', title='Home', jokes=jokes_list)
+    return render_template("index.html", title="Home", jokes=jokes_list)
 
 
-@app.route('/login', methods=['GET', 'POST'])
+@app.route("/login", methods=["GET", "POST"])
 def login():
     if current_user.is_authenticated:
-        return redirect(url_for('index'))
+        return redirect(url_for("index"))
 
     form = LoginForm()
     if form.validate_on_submit():
         user = User.query.filter_by(username=form.username.data).first()
         if user is None or not user.check_password(form.password.data):
-            flash('Invalid username or password')
-            return redirect(url_for('login'))
+            flash("Invalid username or password")
+            return redirect(url_for("login"))
         login_user(user, remember=form.remember_me.data)
-        return redirect(url_for('index'))
-    return render_template('login.html', title='Sign In', form=form)
+        return redirect(url_for("index"))
+    return render_template("login.html", title="Sign In", form=form)
 
 
-@app.route('/register', methods=['GET', 'POST'])
+@app.route("/register", methods=["GET", "POST"])
 def register():
     if current_user.is_authenticated:
-        return redirect(url_for('index'))
+        return redirect(url_for("index"))
 
     form = RegistrationForm()
     if form.validate_on_submit():
@@ -42,28 +49,28 @@ def register():
         user.set_password(form.password.data)
         db.session.add(user)
         db.session.commit()
-        flash('Congratulations, you are now a registered user!')
-        return redirect(url_for('login'))
-    return render_template('register.html', title='Register', form=form)
+        flash("Congratulations, you are now a registered user!")
+        return redirect(url_for("login"))
+    return render_template("register.html", title="Register", form=form)
 
 
-@app.route('/change_password', methods=['GET', 'POST'])
+@app.route("/change_password", methods=["GET", "POST"])
 @login_required
 def change_password():
     form = ChangePasswordForm()
     if form.validate_on_submit():
         if not current_user.check_password(form.old_password.data):
-            flash('Current password is incorrect.')
-            return redirect(url_for('change_password'))
+            flash("Current password is incorrect.")
+            return redirect(url_for("change_password"))
 
         current_user.set_password(form.new_password.data)
         db.session.commit()
-        flash('Your password has been updated.')
-        return redirect(url_for('index'))
-    return render_template('change_password.html', title='Change Password', form=form)
+        flash("Your password has been updated.")
+        return redirect(url_for("index"))
+    return render_template("change_password.html", title="Change Password", form=form)
 
 
-@app.route('/submit_joke', methods=['GET', 'POST'])
+@app.route("/submit_joke", methods=["GET", "POST"])
 @login_required
 def submit_joke():
     form = JokeForm()
@@ -71,49 +78,50 @@ def submit_joke():
         joke = Joke(body=form.body.data, author=current_user)
         db.session.add(joke)
         db.session.commit()
-        flash('Your joke has been submitted!')
-        return redirect(url_for('index'))
-    return render_template('submit_joke.html', title='Submit Joke', form=form)
+        flash("Your joke has been submitted!")
+        return redirect(url_for("index"))
+    return render_template("submit_joke.html", title="Submit Joke", form=form)
 
 
-@app.route('/profile/<username>')
+@app.route("/profile/<username>")
 @login_required
 def profile(username):
-    """
-    Shows a user's profile page, complete with their jokes.
-    """
+    """Shows a user's profile page, complete with their jokes."""
     user = User.query.filter_by(username=username).first_or_404()
     jokes = Joke.query.filter_by(author=user).order_by(Joke.timestamp.desc()).all()
-    return render_template('profile.html', user=user, jokes=jokes)
+    return render_template("profile.html", user=user, jokes=jokes)
 
 
-@app.route('/logout')
+@app.route("/logout")
 @login_required
 def logout():
     """Logs the current user out and sends them to the login page."""
     logout_user()
-    flash('You have been logged out.')
-    return redirect(url_for('login'))
+    flash("You have been logged out.")
+    return redirect(url_for("login"))
 
 
-@app.route('/edit_joke/<int:joke_id>', methods=['GET', 'POST'])
+@app.route("/edit_joke/<int:joke_id>", methods=["GET", "POST"])
 @login_required
 def edit_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
     if joke.author != current_user:
         abort(403)
+
     form = JokeForm()
     if form.validate_on_submit():
         joke.body = form.body.data
         db.session.commit()
-        flash('Your joke has been updated!')
-        return redirect(url_for('profile', username=current_user.username))
-    if request.method == 'GET':
+        flash("Your joke has been updated!")
+        return redirect(url_for("profile", username=current_user.username))
+
+    if request.method == "GET":
         form.body.data = joke.body
-    return render_template('edit_joke.html', title='Edit Joke', form=form, joke=joke)
+
+    return render_template("edit_joke.html", title="Edit Joke", form=form, joke=joke)
 
 
-@app.route('/delete_joke/<int:joke_id>', methods=['POST'])
+@app.route("/delete_joke/<int:joke_id>", methods=["POST"])
 @login_required
 def delete_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
@@ -121,19 +129,62 @@ def delete_joke(joke_id):
         abort(403)
     db.session.delete(joke)
     db.session.commit()
-    flash('Joke deleted.')
-    return redirect(url_for('profile', username=current_user.username))
+    flash("Joke deleted.")
+    return redirect(url_for("profile", username=current_user.username))
 
 
-@app.route('/staff_lounge')
+@app.route("/staff_lounge")
 @login_required
 def staff_lounge():
     # You can swap to render_template('staff_lounge.html') later
     return "Staff Lounge (Coming Soon!)"
 
 
-@app.route('/admin')
+@app.route("/admin/edit_joke/<int:joke_id>", methods=["GET", "POST"])
+@login_required
+def admin_edit_joke(joke_id):
+    # 1. RBAC Check
+    if current_user.role != "admin":
+        abort(403)
+
+    joke = Joke.query.get_or_404(joke_id)
+    form = AdminJokeForm()
+
+    if form.validate_on_submit():
+        # 2. Perform the action
+        joke.body = form.body.data
+        db.session.commit()
+
+        # 3. TODO (Lec 10): Log the action
+        # We have the justification: form.justification.data
+        # We will save this to an audit log in a future lecture.
+        flash("Admin edit successful.")
+        return redirect(url_for("admin_panel"))
+
+    if request.method == "GET":
+        form.body.data = joke.body
+
+    return render_template(
+        "admin_edit_joke.html",
+        title="Admin Edit Joke",
+        form=form,
+        joke=joke,
+    )
+
+
+@app.route("/admin_panel")
 @login_required
 def admin_panel():
-    # You can swap to render_template('admin_panel.html') later
-    return "Admin Panel (Coming Soon!)"
+    if current_user.role != "admin":
+        abort(403)
+
+    # Get data for the dashboard
+    users = User.query.order_by(User.username).all()
+    jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
+
+    return render_template(
+        "admin_panel.html",
+        title="Admin Panel",
+        users=users,
+        jokes=jokes,
+    )

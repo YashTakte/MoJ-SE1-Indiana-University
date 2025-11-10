@@ -168,3 +168,18 @@
 * **"Team Best" Selection:**
     * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/31 
     * **Justification:** Clean AuthZ (`abort(403)` if `joke.author != current_user`), proper GET pre-population, POST-only Delete route, and comprehensive tests (`test_edit_joke`, `test_cannot_edit_others_joke`, `test_delete_joke`, `test_cannot_delete_others_joke`) all passing (11/11). Addressed style issues (PEP 8) and SQLAlchemy 2.0 warnings via `db.session.get(...)`. Extra credit challenge (Delete) fully implemented and tested.
+
+---
+
+#### ICE 11: "Admin Powers & Inheritance"
+* **Date:** 2025-11-10
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`
+* **Roles:**
+    * Repo Admin: `@github-ytakte`
+    * Dev Crew (Backend): `@github-shahshan`
+    * Process Lead: `@github-lelluri`
+    * QA Crew: `@github-lelluri`
+* **Summary of Work:** Refactored config to .env (DATABASE_URL fallback). Added flask init-admin <username>. Built admin-only Edit Joke using AdminJokeForm (inherits JokeForm) and a child template extending edit_joke.html. Added RBAC routes and tests.
+* **Evidence & Reflection:**
+   * Evidence: new moj/commands.py; AdminJokeForm in forms.py; routes admin_panel & admin_edit_joke; admin_edit_joke.html extends edit_joke.html; tests in tests/test_admin.py (admin=200, user=403, edit works).
+   * Reflection: Inheritance reduced duplication and kept user/admin flows consistent. Trade-offs: tighter coupling to base form/template (changes ripple), and need to document extension points ({% block admin_content %}, added justification). RBAC enforced server-side (link ≠ auth).
