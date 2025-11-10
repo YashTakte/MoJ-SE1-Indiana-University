@@ -179,5 +179,7 @@
     * Dev Crew (Backend): `@github-shahshan`
     * Process Lead: `@github-lelluri`
     * QA Crew: `@github-lelluri`
-* **Summary of Work:** 
-* **Evidence & Reflection:** 
+* **Summary of Work:** Refactored config to .env (DATABASE_URL fallback). Added flask init-admin <username>. Built admin-only Edit Joke using AdminJokeForm (inherits JokeForm) and a child template extending edit_joke.html. Added RBAC routes and tests.
+* **Evidence & Reflection:**
+* Evidence: new moj/commands.py; AdminJokeForm in forms.py; routes admin_panel & admin_edit_joke; admin_edit_joke.html extends edit_joke.html; tests in tests/test_admin.py (admin=200, user=403, edit works).
+* Reflection: Inheritance reduced duplication and kept user/admin flows consistent. Trade-offs: tighter coupling to base form/template (changes ripple), and need to document extension points ({% block admin_content %}, added justification). RBAC enforced server-side (link ≠ auth).
