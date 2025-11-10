@@ -2,6 +2,7 @@ import click
 from moj import app, db
 from moj.models import User
 
+
 @app.cli.command("init-admin")
 @click.argument("username")
 def init_admin(username):
