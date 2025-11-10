@@ -168,3 +168,16 @@
 * **"Team Best" Selection:**
     * **Chosen PR:** https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/31 
     * **Justification:** Clean AuthZ (`abort(403)` if `joke.author != current_user`), proper GET pre-population, POST-only Delete route, and comprehensive tests (`test_edit_joke`, `test_cannot_edit_others_joke`, `test_delete_joke`, `test_cannot_delete_others_joke`) all passing (11/11). Addressed style issues (PEP 8) and SQLAlchemy 2.0 warnings via `db.session.get(...)`. Extra credit challenge (Delete) fully implemented and tested.
+
+---
+
+#### ICE 11: "Admin Powers & Inheritance"
+* **Date:** 2025-11-10
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`
+* **Roles:**
+    * Repo Admin: `@github-ytakte`
+    * Dev Crew (Backend): `@github-shahshan`
+    * Process Lead: `@github-lelluri`
+    * QA Crew: `@github-lelluri`
+* **Summary of Work:** 
+* **Evidence & Reflection:** 
