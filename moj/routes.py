@@ -275,4 +275,3 @@ def rate_joke(joke_id):
 
     return render_template('rate_joke.html', title='Rate Joke',
                            form=form, joke=joke)
-
