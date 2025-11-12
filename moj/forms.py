@@ -70,6 +70,14 @@ class JokeForm(FlaskForm):
     submit = SubmitField('Submit Joke')
 
 
+class AdminJokeForm(JokeForm):
+    """Admin edit form extends JokeForm with a justification field."""
+    justification = TextAreaField(
+        'Admin Justification',
+        validators=[DataRequired(), Length(min=5, max=256)]
+    )
+
+
 class AdminUserForm(FlaskForm):
     """Form for admins to modify a user's role with justification."""
     role = SelectField(
