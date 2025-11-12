@@ -91,6 +91,7 @@ class AdminUserForm(FlaskForm):
     )
     submit = SubmitField('Save')
 
+
 class RatingForm(FlaskForm):
     """Select 1–5 stars."""
     score = SelectField(
