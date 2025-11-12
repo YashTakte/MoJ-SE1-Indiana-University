@@ -189,12 +189,12 @@
 ### Assignment 11 (A11): Admin Modify User
 * **Date:** 2025-11-12
 * **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
-* **Chosen PR:** 
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/38
 * **Justification:** This PR cleanly followed the ICE-11 pattern, added `AdminUserForm`, `admin_edit_user` route with RBAC, and the `admin_edit_user.html` template. It also pre-populates the role on GET, validates justification on POST, and includes focused unit tests (happy + negative paths) that pass locally and in CI.
 
 * **Individual Contributions:**
   * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/38
-  * @github-shahshan: 
+  * @github-shahshan: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/37
   * @github-lelluri: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/34
   * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/36
   * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/35
