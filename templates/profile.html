@@ -5,6 +5,14 @@
   <p>Email: {{ user.email }}</p>
   <p>Role: {{ user.role }}</p>
 
+  {% if current_user.role == 'admin' %}
+    <p>
+      <a href="{{ url_for('admin_edit_user', user_id=user.id) }}">
+        Admin: Edit This User
+      </a>
+    </p>
+  {% endif %}
+
   <hr>
 
   <h2>Jokes by {{ user.username }}:</h2>
