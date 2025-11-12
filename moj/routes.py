@@ -10,6 +10,7 @@ from moj.forms import (
     ChangePasswordForm,
     JokeForm,
     AdminJokeForm,
+    AdminUserForm,
 )
 
 
@@ -187,4 +188,32 @@ def admin_panel():
         title="Admin Panel",
         users=users,
         jokes=jokes,
+    )
+
+
+@app.route("/admin/edit_user/<int:user_id>", methods=["GET", "POST"])
+@login_required
+def admin_edit_user(user_id):
+    if current_user.role != "admin":
+        abort(403)
+
+    user = User.query.get_or_404(user_id)
+    form = AdminUserForm()
+
+    if form.validate_on_submit():
+        if user.role != form.role.data:
+            # Change role
+            user.role = form.role.data
+        db.session.commit()
+        flash("User updated successfully.")
+        return redirect(url_for("admin_panel"))
+
+    if request.method == "GET":
+        form.role.data = user.role
+
+    return render_template(
+        "admin_edit_user.html",
+        title=f"Admin: Edit User {user.username}",
+        form=form,
+        user=user,
     )
