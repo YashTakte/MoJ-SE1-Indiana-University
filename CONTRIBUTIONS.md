@@ -183,3 +183,22 @@
 * **Evidence & Reflection:**
    * Evidence: new moj/commands.py; AdminJokeForm in forms.py; routes admin_panel & admin_edit_joke; admin_edit_joke.html extends edit_joke.html; tests in tests/test_admin.py (admin=200, user=403, edit works).
    * Reflection: Inheritance reduced duplication and kept user/admin flows consistent. Trade-offs: tighter coupling to base form/template (changes ripple), and need to document extension points ({% block admin_content %}, added justification). RBAC enforced server-side (link ≠ auth).
+ 
+---
+
+### Assignment 11 (A11): Admin Modify User
+* **Date:** 2025-11-12
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Chosen PR:** 
+* **Justification:** This PR cleanly followed the ICE-11 pattern, added `AdminUserForm`, `admin_edit_user` route with RBAC, and the `admin_edit_user.html` template. It also pre-populates the role on GET, validates justification on POST, and includes focused unit tests (happy + negative paths) that pass locally and in CI.
+
+* **Individual Contributions:**
+  * @github-ytakte: 
+  * @github-shahshan: 
+  * @github-lelluri: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/34
+  * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/36
+  * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/35
+
+* **Reflection:** Replicating the Joke admin pattern for Users reinforced separation of concerns between forms, routes, and templates. The trickiest bit was getting the `SelectField` to pre-populate on GET and ensuring CSRF/test settings didn’t block the POST flow in unit tests.
+
+---

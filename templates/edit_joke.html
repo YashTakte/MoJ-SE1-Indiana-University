@@ -3,24 +3,23 @@
 {% block content %}
   <h1>Edit Joke</h1>
 
-  <form action="" method="post" novalidate>
+  <form method="POST">
     {{ form.hidden_tag() }}
-    <p>
-      {{ form.body.label }}<br>
-      {{ form.body(rows=4, cols=50) }}
+
+    <p><b>{{ form.body.label }}</b><br>
+      {{ form.body(rows=6, cols=80) }}
       {% for error in form.body.errors %}
         <span style="color:red;">[{{ error }}]</span>
       {% endfor %}
     </p>
+
+    {# --- admin-only extras can inject here --- #}
     {% block admin_content %}{% endblock %}
-    <p>{{ form.submit(value="Update Joke") }}</p>
+
+    {% block submit_button %}
+      <p><input type="submit" value="Update Joke"></p>
+    {% endblock %}
   </form>
 
-  {% if joke and joke.author == current_user %}
-    <form action="{{ url_for('delete_joke', joke_id=joke.id) }}" method="post" style="margin-top:1rem;">
-      <button type="submit" onclick="return confirm('Are you sure you want to delete this joke?');">
-        Delete This Joke
-      </button>
-    </form>
-  {% endif %}
+  {% block admin_postform %}{% endblock %}
 {% endblock %}

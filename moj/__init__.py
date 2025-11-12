@@ -3,9 +3,12 @@ from moj.config import Config
 from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager
+from flask_wtf import CSRFProtect
 
 app = Flask(__name__, template_folder='../templates')
 app.config.from_object(Config)
+
+csrf = CSRFProtect(app)
 
 db = SQLAlchemy(app)
 migrate = Migrate(app, db)
