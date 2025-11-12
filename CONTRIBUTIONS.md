@@ -193,7 +193,7 @@
 * **Justification:** This PR cleanly followed the ICE-11 pattern, added `AdminUserForm`, `admin_edit_user` route with RBAC, and the `admin_edit_user.html` template. It also pre-populates the role on GET, validates justification on POST, and includes focused unit tests (happy + negative paths) that pass locally and in CI.
 
 * **Individual Contributions:**
-  * @github-ytakte: 
+  * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/38
   * @github-shahshan: 
   * @github-lelluri: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/34
   * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/36
