@@ -50,6 +50,7 @@ class Joke(db.Model):
         return round(avg, 1) if avg else "Not rated"
     def __repr__(self):
         return '<Joke {}>'.format(self.body)
+        
 
 class Rating(db.Model):
     id = db.Column(db.Integer, primary_key=True)
