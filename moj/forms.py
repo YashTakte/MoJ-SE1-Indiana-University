@@ -90,3 +90,13 @@ class AdminUserForm(FlaskForm):
         validators=[DataRequired(), Length(min=5, max=256)],
     )
     submit = SubmitField('Save')
+
+class RatingForm(FlaskForm):
+    """Select 1–5 stars."""
+    score = SelectField(
+        'Rating (1–5)',
+        choices=[(1, '1 Star'), (2, '2 Stars'), (3, '3 Stars'),
+                 (4, '4 Stars'), (5, '5 Stars')],
+        coerce=int
+    )
+    submit = SubmitField('Submit Rating')
