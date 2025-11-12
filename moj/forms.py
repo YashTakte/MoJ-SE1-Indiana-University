@@ -2,7 +2,7 @@
 import re
 
 from flask_wtf import FlaskForm
-from wtforms import StringField, PasswordField, BooleanField, SubmitField
+from wtforms import StringField, PasswordField, BooleanField, SubmitField, SelectField
 from wtforms.validators import DataRequired, ValidationError, Email, EqualTo
 from wtforms import TextAreaField
 from wtforms.validators import Length
@@ -70,9 +70,15 @@ class JokeForm(FlaskForm):
     submit = SubmitField('Submit Joke')
 
 
-class AdminJokeForm(JokeForm):
-    """Admin edit form extends JokeForm with a justification field."""
+class AdminUserForm(FlaskForm):
+    """Form for admins to modify a user's role with justification."""
+    role = SelectField(
+        'Role',
+        choices=[('user', 'user'), ('admin', 'admin')],
+        validators=[DataRequired()],
+    )
     justification = TextAreaField(
         'Admin Justification',
-        validators=[DataRequired(), Length(min=5, max=256)]
+        validators=[DataRequired(), Length(min=5, max=256)],
     )
+    submit = SubmitField('Save')
