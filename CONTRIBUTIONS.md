@@ -197,7 +197,7 @@
   * @github-shahshan: 
   * @github-lelluri: 
   * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/36
-  * @github-ntuhl: 
+  * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/35
 
 * **Reflection:** Replicating the Joke admin pattern for Users reinforced separation of concerns between forms, routes, and templates. The trickiest bit was getting the `SelectField` to pre-populate on GET and ensuring CSRF/test settings didn’t block the POST flow in unit tests.
 
