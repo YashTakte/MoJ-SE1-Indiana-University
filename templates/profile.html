@@ -30,6 +30,26 @@
 
       <p>{{ joke.body }}</p>
 
+      {# --- Ratings UI --- #}
+      {% set avg = joke.average_rating() %}
+      <p><b>Rating:</b>
+        {% if avg == "Not rated" %}
+          Not rated
+        {% else %}
+          {{ avg }} / 5.0
+        {% endif %}
+      </p>
+
+      {% if joke.author != current_user %}
+        {% set existing_rating = joke.ratings.filter_by(user_id=current_user.id).first() %}
+        {% if not existing_rating %}
+          <p><a href="{{ url_for('rate_joke', joke_id=joke.id) }}">Rate this Joke</a></p>
+        {% else %}
+          <p><i>(You rated this joke {{ existing_rating.score }}★)</i></p>
+        {% endif %}
+      {% endif %}
+      {# --- End Ratings UI --- #}
+
       {% if joke.author == current_user %}
         <p>
           <a href="{{ url_for('edit_joke', joke_id=joke.id) }}">Edit Joke</a>
@@ -42,7 +62,7 @@
           <a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">Edit Joke (Admin)</a>
         </p>
       {% endif %}
-      
+
     </div>
   {% else %}
     <p>{{ user.username }} has not submitted any jokes yet.</p>

@@ -2,6 +2,7 @@ from moj import db, login
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
 from datetime import datetime, UTC
+from sqlalchemy.sql import func
 
 
 # This "user_loader" callback is used to reload the user object
@@ -36,8 +37,32 @@ class User(UserMixin, db.Model):
 class Joke(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     body = db.Column(db.String(280), nullable=False)
-    timestamp = db.Column(db.DateTime, index=True, default=lambda: datetime.now(UTC))
+    timestamp = db.Column(
+        db.DateTime, index=True, default=lambda: datetime.now(UTC)
+    )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+
+    # Ratings relationship (one-to-many from Joke to Rating)
+    ratings = db.relationship('Rating', backref='joke', lazy='dynamic')
+
+    def average_rating(self):
+        """Average score rounded to 1 decimal, or 'Not rated' if none."""
+        avg = db.session.query(func.avg(Rating.score)) \
+            .filter(Rating.joke_id == self.id).scalar()
+        return round(avg, 1) if avg is not None else "Not rated"
 
     def __repr__(self):
         return '<Joke {}>'.format(self.body)
+
+
+class Rating(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    score = db.Column(db.Integer, index=True, nullable=False)
+    timestamp = db.Column(
+        db.DateTime, index=True, default=lambda: datetime.now(UTC)
+    )
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+    joke_id = db.Column(db.Integer, db.ForeignKey('joke.id'))
+
+    def __repr__(self):
+        return f'<Rating {self.score} for Joke {self.joke_id} by User {self.user_id}>'
