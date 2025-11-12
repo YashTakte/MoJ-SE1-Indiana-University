@@ -202,3 +202,15 @@
 * **Reflection:** Replicating the Joke admin pattern for Users reinforced separation of concerns between forms, routes, and templates. The trickiest bit was getting the `SelectField` to pre-populate on GET and ensuring CSRF/test settings didn’t block the POST flow in unit tests.
 
 ---
+
+#### ICE 12: "Joke Ratings" (Many-to-Many)
+* **Date:** 2025-11-12
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Roles:**
+    * Repo Admin: `@github-lelluri`
+    * Process Lead: `@github-shahshan`
+    * Dev Crew (Backend): `@github-ytakte`, `@github-perezand`
+    * QA Crew: `@github-ntuhl`
+* **Summary of Work:** Implemented a full-stack “Joke Rating” feature by adding a `Rating` association model (many-to-many between `User` and `Joke`) with a `score` payload, building `RatingForm`, adding `/rate_joke/<id>` with business rules (no self-rating, no double-rating), updating templates to show average rating and rate links, and writing unit/functional tests.
+* **Evidence & Reflection:** This was our first many-to-many with a payload. The same pattern can power favorites/bookmarks, follows, badges/achievements, topic votes, and reactions with extra fields (e.g., weight, visibility, timestamp).
+
