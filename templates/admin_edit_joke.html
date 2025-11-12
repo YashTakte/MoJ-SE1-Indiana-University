@@ -17,7 +17,7 @@
 
 {% block admin_postform %}
   <form action="{{ url_for('admin_delete_joke', joke_id=joke.id) }}" method="post" style="margin-top:1rem;" onsubmit="return confirm('Really delete this joke? This cannot be undone.');">
-    {{ csrf_token() }}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
     <p style="background:#fff8e1; padding:1em; border:1px solid #ffd37a;">
       <strong>Delete justification</strong><br>
       <textarea name="justification" rows="2" cols="60" required></textarea>
