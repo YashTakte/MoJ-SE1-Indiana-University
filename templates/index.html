@@ -26,16 +26,11 @@
 
       <p>{{ joke.body }}</p>
 
+      {# exactly one edit link: owner sees user edit; admin sees admin edit #}
       {% if joke.author == current_user %}
-        <p>
-          <a href="{{ url_for('edit_joke', joke_id=joke.id) }}">Edit Joke</a>
-        </p>
-      {% endif %}
-
-      {% if joke.author == current_user %}
-        <a href="{{ url_for('edit_joke', joke_id=joke.id) }}">Edit Joke</a>
+        <p><a href="{{ url_for('edit_joke', joke_id=joke.id) }}">Edit Joke</a></p>
       {% elif current_user.role == 'admin' %}
-        <a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">Edit Joke</a>
+        <p><a href="{{ url_for('admin_edit_joke', joke_id=joke.id) }}">Edit Joke (Admin)</a></p>
       {% endif %}
     </div>
   {% else %}

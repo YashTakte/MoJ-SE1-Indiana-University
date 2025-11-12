@@ -1,0 +1,50 @@
+from moj import db
+from moj.models import User
+
+
+def make_users():
+    user = User(username="alice", email="alice@a.com", role="user")
+    user.set_password("a")
+    admin = User(username="admin", email="admin@a.com", role="admin")
+    admin.set_password("a")
+    return user, admin
+
+
+def test_admin_can_edit_user_role(client, app):
+    with app.app_context():
+        user, admin = make_users()
+        db.session.add_all([user, admin])
+        db.session.commit()
+        target_id = user.id
+
+    client.post("/login", data={"username": "admin", "password": "a"})
+    resp = client.post(
+        f"/admin/edit_user/{target_id}",
+        data={"role": "admin", "justification": "Promoting"},
+        follow_redirects=True,
+    )
+    assert resp.status_code == 200
+    assert b"Admin Panel" in resp.data
+
+    with app.app_context():
+        changed = User.query.get(target_id)
+        assert changed.role == "admin"
+
+
+def test_user_cannot_edit_user_role(client, app):
+    with app.app_context():
+        user, admin = make_users()
+        db.session.add_all([user, admin])
+        db.session.commit()
+        target_id = user.id
+
+    client.post("/login", data={"username": "alice", "password": "a"})
+    resp = client.post(
+        f"/admin/edit_user/{target_id}",
+        data={"role": "admin", "justification": "Nope"},
+    )
+    assert resp.status_code == 403
+
+    with app.app_context():
+        unchanged = User.query.get(target_id)
+        assert unchanged.role == "user"

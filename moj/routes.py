@@ -10,6 +10,7 @@ from moj.forms import (
     ChangePasswordForm,
     JokeForm,
     AdminJokeForm,
+    AdminUserForm,
 )
 
 
@@ -188,3 +189,56 @@ def admin_panel():
         users=users,
         jokes=jokes,
     )
+
+
+@app.route("/admin/edit_user/<int:user_id>", methods=["GET", "POST"])
+@login_required
+def admin_edit_user(user_id):
+    if current_user.role != "admin":
+        abort(403)
+
+    user = User.query.get_or_404(user_id)
+    form = AdminUserForm()
+
+    if form.validate_on_submit():
+        if user.role != form.role.data:
+            # Change role
+            user.role = form.role.data
+        db.session.commit()
+        flash("User updated successfully.")
+        return redirect(url_for("admin_panel"))
+
+    if request.method == "GET":
+        form.role.data = user.role
+
+    return render_template(
+        "admin_edit_user.html",
+        title=f"Admin: Edit User {user.username}",
+        form=form,
+        user=user,
+    )
+
+
+@app.route("/admin/delete_joke/<int:joke_id>", methods=["POST"])
+@login_required
+def admin_delete_joke(joke_id):
+    if current_user.role != "admin":
+        abort(403)
+
+    joke = Joke.query.get_or_404(joke_id)
+    justification = (request.form.get("justification") or "").strip()
+
+    if not justification:
+        flash("Justification is required to delete a joke.", "error")
+        return redirect(url_for("admin_edit_joke", joke_id=joke.id))
+
+    # TODO: persist an audit record later
+    app.logger.info(
+        "ADMIN DELETE: by=%s joke_id=%s justification=%s",
+        current_user.username, joke.id, justification
+    )
+
+    db.session.delete(joke)
+    db.session.commit()
+    flash("Joke deleted by admin.")
+    return redirect(url_for("admin_panel"))
