@@ -2,10 +2,9 @@ from moj import db, app
 from moj.models import User, Joke, Rating
 import pytest
 
+
 # Helper function to create users & jokes
 @pytest.fixture
-
-
 def setup_db(app):
     with app.app_context():
         user_a = User(username='user_a', email='a@a.com')
@@ -48,9 +47,11 @@ def test_rate_joke_happy_path(client, setup_db):
     client.post('/login', data={'username': 'user_b', 'password': 'b'})
 
     # Post the rating
-    response = client.post(f'/rate_joke/{joke_a.id}', data={
-        'score': 5
-    }, follow_redirects=True)
+    response = client.post(
+        f'/rate_joke/{joke_a.id}',
+        data={'score': 5},
+        follow_redirects=True,
+    )
 
     assert response.status_code == 200
     assert b"Your rating has been submitted!" in response.data
@@ -73,9 +74,11 @@ def test_cant_rate_own_joke(client, setup_db):
     # Log in as user_A
     client.post('/login', data={'username': 'user_a', 'password': 'a'})
 
-    response = client.post(f'/rate_joke/{joke_a.id}', data={
-        'score': 5
-    }, follow_redirects=True)
+    response = client.post(
+        f'/rate_joke/{joke_a.id}',
+        data={'score': 5},
+        follow_redirects=True,
+    )
 
     assert response.status_code == 200
     assert b"You cannot rate your own joke." in response.data
@@ -102,9 +105,11 @@ def test_cant_rate_twice(client, setup_db):
     client.post('/login', data={'username': 'user_b', 'password': 'b'})
 
     # Try to post again
-    response = client.post(f'/rate_joke/{joke_a.id}', data={
-        'score': 1
-    }, follow_redirects=True)
+    response = client.post(
+        f'/rate_joke/{joke_a.id}',
+        data={'score': 1},
+        follow_redirects=True,
+    )
 
     assert response.status_code == 200
     assert b"You have already rated this joke." in response.data
