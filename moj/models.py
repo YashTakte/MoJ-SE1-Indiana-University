@@ -41,16 +41,19 @@ class Joke(db.Model):
         db.DateTime, index=True, default=lambda: datetime.now(UTC)
     )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
-    # --- NEW: ratings relationship & average helper ---
+
+    # Ratings relationship (one-to-many from Joke to Rating)
     ratings = db.relationship('Rating', backref='joke', lazy='dynamic')
+
     def average_rating(self):
         """Average score rounded to 1 decimal, or 'Not rated' if none."""
-        avg = db.session.query(func.avg(Rating.score))\
+        avg = db.session.query(func.avg(Rating.score)) \
             .filter(Rating.joke_id == self.id).scalar()
-        return round(avg, 1) if avg else "Not rated"
+        return round(avg, 1) if avg is not None else "Not rated"
+
     def __repr__(self):
         return '<Joke {}>'.format(self.body)
-        
+
 
 class Rating(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -60,5 +63,6 @@ class Rating(db.Model):
     )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     joke_id = db.Column(db.Integer, db.ForeignKey('joke.id'))
+
     def __repr__(self):
         return f'<Rating {self.score} for Joke {self.joke_id} by User {self.user_id}>'
