@@ -15,6 +15,7 @@ def setup_db(app):
         db.session.commit()
         yield user_a, user_b, joke_a
 
+
 def test_average_rating_model(app, setup_db):
     """
     GIVEN a Joke and two Ratings
@@ -31,6 +32,7 @@ def test_average_rating_model(app, setup_db):
 
         # Check the average
         assert joke_a.average_rating() == 4.0
+
 
 def test_rate_joke_happy_path(client, setup_db):
     """
@@ -57,6 +59,7 @@ def test_rate_joke_happy_path(client, setup_db):
     assert rating.score == 5
     assert rating.user_id == user_b.id
 
+
 def test_cant_rate_own_joke(client, setup_db):
     """
     GIVEN user_A (logged in) and joke_A (by user_A)
@@ -78,6 +81,7 @@ def test_cant_rate_own_joke(client, setup_db):
     # Check DB
     rating = Rating.query.first()
     assert rating is None
+
 
 def test_cant_rate_twice(client, setup_db):
     """
