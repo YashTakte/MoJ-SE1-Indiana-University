@@ -6,20 +6,20 @@
   <form method="POST">
     {{ form.hidden_tag() }}
 
-    <p>
-      <strong>{{ form.body.label }}</strong><br>
+    <p><b>{{ form.body.label }}</b><br>
       {{ form.body(rows=6, cols=80) }}
       {% for error in form.body.errors %}
         <span style="color:red;">[{{ error }}]</span>
       {% endfor %}
     </p>
 
-    {# --- admin-only extras can be injected here by admin_edit_joke.html --- #}
+    {# --- admin-only extras can inject here --- #}
     {% block admin_content %}{% endblock %}
 
-    <p>{{ form.submit(value='Update Joke') }}</p>
+    {% block submit_button %}
+      <p><input type="submit" value="Update Joke"></p>
+    {% endblock %}
   </form>
 
-  {# --- optional admin-only actions shown *after* the main form --- #}
   {% block admin_postform %}{% endblock %}
 {% endblock %}
