@@ -227,7 +227,17 @@ def admin_delete_joke(joke_id):
 
     joke = Joke.query.get_or_404(joke_id)
     justification = (request.form.get("justification") or "").strip()
-    # TODO: audit log of deletion with justification
+
+    if not justification:
+        flash("Justification is required to delete a joke.", "error")
+        return redirect(url_for("admin_edit_joke", joke_id=joke.id))
+
+    # TODO: persist an audit record later
+    app.logger.info(
+        "ADMIN DELETE: by=%s joke_id=%s justification=%s",
+        current_user.username, joke.id, justification
+    )
+
     db.session.delete(joke)
     db.session.commit()
     flash("Joke deleted by admin.")
