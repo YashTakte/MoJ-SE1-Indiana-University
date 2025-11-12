@@ -217,3 +217,18 @@ def admin_edit_user(user_id):
         form=form,
         user=user,
     )
+
+
+@app.route("/admin/delete_joke/<int:joke_id>", methods=["POST"])
+@login_required
+def admin_delete_joke(joke_id):
+    if current_user.role != "admin":
+        abort(403)
+
+    joke = Joke.query.get_or_404(joke_id)
+    justification = (request.form.get("justification") or "").strip()
+    # TODO: audit log of deletion with justification
+    db.session.delete(joke)
+    db.session.commit()
+    flash("Joke deleted by admin.")
+    return redirect(url_for("admin_panel"))
