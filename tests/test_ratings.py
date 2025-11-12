@@ -4,6 +4,8 @@ import pytest
 
 # Helper function to create users & jokes
 @pytest.fixture
+
+
 def setup_db(app):
     with app.app_context():
         user_a = User(username='user_a', email='a@a.com')
