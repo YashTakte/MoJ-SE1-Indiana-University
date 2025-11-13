@@ -214,3 +214,19 @@
 * **Summary of Work:** Implemented a full-stack “Joke Rating” feature by adding a `Rating` association model (many-to-many between `User` and `Joke`) with a `score` payload, building `RatingForm`, adding `/rate_joke/<id>` with business rules (no self-rating, no double-rating), updating templates to show average rating and rate links, and writing unit/functional tests.
 * **Evidence & Reflection:** This was our first many-to-many with a payload. The same pattern can power favorites/bookmarks, follows, badges/achievements, topic votes, and reactions with extra fields (e.g., weight, visibility, timestamp).
 
+---
+
+### HW 7 (A13): The "@admin_required" Decorator
+* **Date:** 2025-11-13
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Chosen PR:** 
+* **Justification:** Clean, DRY refactor; all admin routes use the decorator; tests pass.
+
+* **Individual Contributions:**
+  * @github-ytakte: 
+  * @github-shahshan: 
+  * @github-lelluri: 
+  * @github-perezand: 
+  * @github-ntuhl: 
+
+* **Reflection:** Decorators centralized RBAC logic and removed duplication, making routes easier to read and maintain.
