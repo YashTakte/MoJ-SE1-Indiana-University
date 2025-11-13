@@ -1,8 +1,9 @@
 # moj/routes.py
-from flask import render_template, redirect, url_for, request, abort, flash
+from flask import render_template, redirect, url_for, request, flash
 from flask_login import login_user, logout_user, current_user, login_required
 
 from moj import app, db
+from moj.decorators import admin_required, author_required
 from moj.models import User, Joke, Rating
 from moj.forms import (
     LoginForm,
@@ -105,11 +106,9 @@ def logout():
 
 @app.route("/edit_joke/<int:joke_id>", methods=["GET", "POST"])
 @login_required
+@author_required
 def edit_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
-    if joke.author != current_user:
-        abort(403)
-
     form = JokeForm()
     if form.validate_on_submit():
         joke.body = form.body.data
@@ -125,10 +124,9 @@ def edit_joke(joke_id):
 
 @app.route("/delete_joke/<int:joke_id>", methods=["POST"])
 @login_required
+@author_required
 def delete_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
-    if joke.author != current_user:
-        abort(403)
     db.session.delete(joke)
     db.session.commit()
     flash("Joke deleted.")
@@ -142,24 +140,33 @@ def staff_lounge():
     return "Staff Lounge (Coming Soon!)"
 
 
+@app.route("/admin_panel")
+@login_required
+@admin_required
+def admin_panel():
+    # Get data for the dashboard
+    users = User.query.order_by(User.username).all()
+    jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
+
+    return render_template(
+        "admin_panel.html",
+        title="Admin Panel",
+        users=users,
+        jokes=jokes,
+    )
+
+
 @app.route("/admin/edit_joke/<int:joke_id>", methods=["GET", "POST"])
 @login_required
+@admin_required
 def admin_edit_joke(joke_id):
-    # 1. RBAC Check
-    if current_user.role != "admin":
-        abort(403)
-
     joke = Joke.query.get_or_404(joke_id)
     form = AdminJokeForm()
 
     if form.validate_on_submit():
-        # 2. Perform the action
         joke.body = form.body.data
         db.session.commit()
-
-        # 3. TODO (Lec 10): Log the action
-        # We have the justification: form.justification.data
-        # We will save this to an audit log in a future lecture.
+        # form.justification.data available here for future audit logging
         flash("Admin edit successful.")
         return redirect(url_for("admin_panel"))
 
@@ -174,36 +181,15 @@ def admin_edit_joke(joke_id):
     )
 
 
-@app.route("/admin_panel")
-@login_required
-def admin_panel():
-    if current_user.role != "admin":
-        abort(403)
-
-    # Get data for the dashboard
-    users = User.query.order_by(User.username).all()
-    jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
-
-    return render_template(
-        "admin_panel.html",
-        title="Admin Panel",
-        users=users,
-        jokes=jokes,
-    )
-
-
 @app.route("/admin/edit_user/<int:user_id>", methods=["GET", "POST"])
 @login_required
+@admin_required
 def admin_edit_user(user_id):
-    if current_user.role != "admin":
-        abort(403)
-
     user = User.query.get_or_404(user_id)
     form = AdminUserForm()
 
     if form.validate_on_submit():
         if user.role != form.role.data:
-            # Change role
             user.role = form.role.data
         db.session.commit()
         flash("User updated successfully.")
@@ -222,10 +208,8 @@ def admin_edit_user(user_id):
 
 @app.route("/admin/delete_joke/<int:joke_id>", methods=["POST"])
 @login_required
+@admin_required
 def admin_delete_joke(joke_id):
-    if current_user.role != "admin":
-        abort(403)
-
     joke = Joke.query.get_or_404(joke_id)
     justification = (request.form.get("justification") or "").strip()
 
@@ -245,7 +229,7 @@ def admin_delete_joke(joke_id):
     return redirect(url_for("admin_panel"))
 
 
-@app.route('/rate_joke/<int:joke_id>', methods=['GET', 'POST'])
+@app.route("/rate_joke/<int:joke_id>", methods=["GET", "POST"])
 @login_required
 def rate_joke(joke_id):
     joke = Joke.query.get_or_404(joke_id)
@@ -254,14 +238,14 @@ def rate_joke(joke_id):
     # --- Business rules ---
     if joke.author == current_user:
         flash("You cannot rate your own joke.", "error")
-        return redirect(url_for('index'))
+        return redirect(url_for("index"))
 
     existing = Rating.query.filter_by(
         user_id=current_user.id, joke_id=joke.id
     ).first()
     if existing:
         flash("You have already rated this joke.", "info")
-        return redirect(url_for('index'))
+        return redirect(url_for("index"))
     # ----------------------
 
     if form.validate_on_submit():
@@ -271,7 +255,11 @@ def rate_joke(joke_id):
         db.session.add(r)
         db.session.commit()
         flash("Your rating has been submitted!", "success")
-        return redirect(url_for('index'))
+        return redirect(url_for("index"))
 
-    return render_template('rate_joke.html', title='Rate Joke',
-                           form=form, joke=joke)
+    return render_template(
+        "rate_joke.html",
+        title="Rate Joke",
+        form=form,
+        joke=joke
+    )
