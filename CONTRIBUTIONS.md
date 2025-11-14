@@ -227,6 +227,6 @@
   * @github-shahshan: 
   * @github-lelluri: 
   * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/41 
-  * @github-ntuhl: 
+  * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/42 
 
 * **Reflection:** Decorators centralized RBAC logic and removed duplication, making routes easier to read and maintain.
