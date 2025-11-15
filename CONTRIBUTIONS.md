@@ -225,7 +225,7 @@
 * **Individual Contributions:**
   * @github-ytakte: 
   * @github-shahshan: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/43 
-  * @github-lelluri: 
+  * @github-lelluri: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/44
   * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/41 
   * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/42 
 
