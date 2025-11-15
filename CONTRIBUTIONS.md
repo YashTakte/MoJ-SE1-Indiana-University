@@ -219,11 +219,11 @@
 ### HW 7 (A13): The "@admin_required" Decorator
 * **Date:** 2025-11-13
 * **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
-* **Chosen PR:** 
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/45
 * **Justification:** Clean, DRY refactor; all admin routes use the decorator; tests pass.
 
 * **Individual Contributions:**
-  * @github-ytakte: 
+  * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/45
   * @github-shahshan: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/43 
   * @github-lelluri: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/44
   * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/41 
