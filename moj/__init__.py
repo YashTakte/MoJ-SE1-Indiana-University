@@ -17,4 +17,4 @@ login = LoginManager(app)
 # Because your /login is a plain route (no blueprint):
 login.login_view = 'login'
 
-from moj import routes, models, commands  # keep this last so app/db are defined first
+from moj import routes, models, commands, decorators  # keep this last so app/db are defined first
