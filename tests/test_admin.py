@@ -1,5 +1,5 @@
 from moj import db
-from moj.models import User, Joke
+from moj.models import User, Joke, UserAction
 
 
 # Helper function to create users in the DB
@@ -35,8 +35,7 @@ def test_user_cannot_access_panel(client, app):
 
 
 def test_admin_can_edit_joke_route(client, app):
-    """GIVEN a logged-in Admin, WHEN they POST to /admin/edit_joke, THEN the joke is changed."""
-
+    """GIVEN a logged-in Admin, WHEN they POST to /admin/edit_joke, THEN the joke changes AND a log row is created."""
     with app.app_context():
         user, admin = make_users()
         joke = Joke(body="Original joke", author=user)
@@ -53,10 +52,17 @@ def test_admin_can_edit_joke_route(client, app):
     assert response.status_code == 200
     assert b'Admin Panel' in response.data
 
-    # query db for new values
+    # Verify DB changes
     with app.app_context():
         joke = Joke.query.get_or_404(joke_id)
-    assert joke.body == 'Edited by admin'
+        assert joke.body == 'Edited by admin'
+
+        log = UserAction.query.first()
+        assert log is not None
+        assert log.action_type == UserAction.ADMIN_EDIT_JOKE
+        assert log.target_type == "Joke"
+        assert log.target_id == joke_id
+        assert "Testing admin powers" in (log.details or "")
 
 
 def test_user_cannot_use_admin_edit_route(client, app):
