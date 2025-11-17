@@ -12,7 +12,10 @@ def make_users():
 
 
 def test_admin_can_access_panel(client, app):
-    """GIVEN a logged-in Admin, WHEN they GET /admin_panel, THEN they see the panel."""
+    """GIVEN a logged-in Admin,
+    WHEN they GET /admin_panel,
+    THEN they see the panel.
+    """
     with app.app_context():
         user, admin = make_users()
         db.session.add_all([user, admin])
@@ -24,7 +27,10 @@ def test_admin_can_access_panel(client, app):
 
 
 def test_user_cannot_access_panel(client, app):
-    """GIVEN a logged-in User, WHEN they GET /admin_panel, THEN they get a 403."""
+    """GIVEN a logged-in User,
+    WHEN they GET /admin_panel,
+    THEN they get a 403.
+    """
     with app.app_context():
         user, admin = make_users()
         db.session.add_all([user, admin])
@@ -35,7 +41,10 @@ def test_user_cannot_access_panel(client, app):
 
 
 def test_admin_can_edit_joke_route(client, app):
-    """GIVEN a logged-in Admin, WHEN they POST to /admin/edit_joke, THEN the joke changes AND a log row is created."""
+    """GIVEN a logged-in Admin,
+    WHEN they POST to /admin/edit_joke,
+    THEN the joke changes AND a log row is created.
+    """
     with app.app_context():
         user, admin = make_users()
         joke = Joke(body="Original joke", author=user)
@@ -44,10 +53,11 @@ def test_admin_can_edit_joke_route(client, app):
         joke_id = joke.id
 
     client.post('/login', data={'username': 'admin', 'password': 'a'})
-    response = client.post(f'/admin/edit_joke/{joke_id}', data={
-        'body': 'Edited by admin',
-        'justification': 'Testing admin powers'
-    }, follow_redirects=True)
+    response = client.post(
+        f'/admin/edit_joke/{joke_id}',
+        data={'body': 'Edited by admin', 'justification': 'Testing admin powers'},
+        follow_redirects=True,
+    )
 
     assert response.status_code == 200
     assert b'Admin Panel' in response.data
@@ -66,7 +76,10 @@ def test_admin_can_edit_joke_route(client, app):
 
 
 def test_user_cannot_use_admin_edit_route(client, app):
-    """GIVEN a logged-in User, WHEN they POST to /admin/edit_joke, THEN they get a 403."""
+    """GIVEN a logged-in User,
+    WHEN they POST to /admin/edit_joke,
+    THEN they get a 403.
+    """
     with app.app_context():
         user, admin = make_users()
         joke = Joke(body="Original joke", author=user)
@@ -75,11 +88,12 @@ def test_user_cannot_use_admin_edit_route(client, app):
         joke_id = joke.id
 
     client.post('/login', data={'username': 'testuser', 'password': 'a'})
-    response = client.post(f'/admin/edit_joke/{joke_id}', data={
-        'body': 'Edited by user',
-        'justification': 'Hacking'
-    })
+    response = client.post(
+        f'/admin/edit_joke/{joke_id}',
+        data={'body': 'Edited by user', 'justification': 'Hacking'},
+    )
     assert response.status_code == 403
+
     # query db for new values
     with app.app_context():
         joke = Joke.query.get_or_404(joke_id)
