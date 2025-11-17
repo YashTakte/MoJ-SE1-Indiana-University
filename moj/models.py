@@ -66,3 +66,27 @@ class Rating(db.Model):
 
     def __repr__(self):
         return f'<Rating {self.score} for Joke {self.joke_id} by User {self.user_id}>'
+
+
+class UserAction(db.Model):
+    # --- ACTION TYPE CONSTANTS ---
+    LOGIN = "User Login"
+    CREATE_JOKE = "Create Joke"
+    ADMIN_EDIT_JOKE = "Admin Edit Joke"
+    ADMIN_EDIT_USER = "Admin Edit User"
+    # --- End Constants ---
+
+    id = db.Column(db.Integer, primary_key=True)
+    timestamp = db.Column(db.DateTime, index=True, default=lambda: datetime.now(UTC))
+
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
+    user = db.relationship('User')
+
+    action_type = db.Column(db.String(50), index=True)
+    target_type = db.Column(db.String(50))
+    target_id = db.Column(db.Integer)
+    details = db.Column(db.String(256))
+
+    def __repr__(self):
+        uname = self.user.username if self.user else "?"
+        return f'<UserAction {uname} {self.action_type}>'

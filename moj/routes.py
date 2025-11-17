@@ -4,7 +4,7 @@ from flask_login import login_user, logout_user, current_user, login_required
 
 from moj import app, db
 from moj.decorators import admin_required, author_required
-from moj.models import User, Joke, Rating
+from moj.models import User, Joke, Rating, UserAction
 from moj.forms import (
     LoginForm,
     RegistrationForm,
@@ -144,15 +144,23 @@ def staff_lounge():
 @login_required
 @admin_required
 def admin_panel():
-    # Get data for the dashboard
+    # Keep users/jokes lists if you like them on the page
     users = User.query.order_by(User.username).all()
     jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
+
+    # New: audit log rows (only relevant admin actions)
+    admin_types = [UserAction.ADMIN_EDIT_JOKE, UserAction.ADMIN_EDIT_USER]
+    actions = (UserAction.query
+               .filter(UserAction.action_type.in_(admin_types))
+               .order_by(UserAction.timestamp.desc())
+               .all())
 
     return render_template(
         "admin_panel.html",
         title="Admin Panel",
         users=users,
         jokes=jokes,
+        actions=actions,
     )
 
 
@@ -164,10 +172,20 @@ def admin_edit_joke(joke_id):
     form = AdminJokeForm()
 
     if form.validate_on_submit():
+        # Perform edit
         joke.body = form.body.data
+
+        # Connect the wire: log it with justification
+        db.session.add(UserAction(
+            user=current_user,
+            action_type=UserAction.ADMIN_EDIT_JOKE,
+            target_type="Joke",
+            target_id=joke.id,
+            details=form.justification.data
+        ))
+
         db.session.commit()
-        # form.justification.data available here for future audit logging
-        flash("Admin edit successful.")
+        flash("Admin edit successful. Action logged.")
         return redirect(url_for("admin_panel"))
 
     if request.method == "GET":
