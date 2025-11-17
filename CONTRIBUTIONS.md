@@ -230,3 +230,16 @@
   * @github-ntuhl: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/42 
 
 * **Reflection:** Decorators centralized RBAC logic and removed duplication, making routes easier to read and maintain.
+
+---
+
+#### ICE 13: "The Logging Service"
+* **Date:** 2025-11-17
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Roles:**
+    * Repo Admin: `@github-ytakte`
+    * Dev Crew (Backend): `@github-shahshan`
+    * Process Lead: `@github-ntuhl`, `@github-perezand`
+    * QA Crew: `@github-lelluri`
+* **Summary of Work:** We introduced a unified `UserAction` audit model with class constants and refactored `admin_edit_joke` to persist justification text as a log entry. The admin panel now renders a chronological audit log of privileged actions, and tests were updated to assert log creation and contents.
+* **Evidence & Reflection:** The `UserAction` table records who did what, when, and to which target, which improves traceability and accountability. Key questions we discussed: data ownership and retention (how long to keep logs and who can access them), privacy/compliance (PII minimization, honoring deletion requests/right-to-be-forgotten), performance/scale (indexing, archiving, partitioning once logs reach billions of rows), security (protecting log integrity and preventing tampering), and governance (clear policies for when logs are reviewed and by whom).
