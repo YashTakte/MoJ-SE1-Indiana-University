@@ -36,7 +36,17 @@ def login():
         if user is None or not user.check_password(form.password.data):
             flash("Invalid username or password")
             return redirect(url_for("login"))
+
         login_user(user, remember=form.remember_me.data)
+
+        # --- A14: Log successful login ---
+        db.session.add(UserAction(
+            user=user,
+            action_type=UserAction.LOGIN
+        ))
+        db.session.commit()
+        # ---------------------------------
+
         return redirect(url_for("index"))
     return render_template("login.html", title="Sign In", form=form)
 
@@ -81,6 +91,18 @@ def submit_joke():
         joke = Joke(body=form.body.data, author=current_user)
         db.session.add(joke)
         db.session.commit()
+
+        # --- A14: Log joke creation ---
+        db.session.add(UserAction(
+            user=current_user,
+            action_type=UserAction.CREATE_JOKE,
+            target_type="Joke",
+            target_id=joke.id,
+            details=(joke.body[:60] + "…") if len(joke.body) > 60 else joke.body
+        ))
+        db.session.commit()
+        # ---------------------------------------------------------------
+
         flash("Your joke has been submitted!")
         return redirect(url_for("index"))
     return render_template("submit_joke.html", title="Submit Joke", form=form)
@@ -207,8 +229,20 @@ def admin_edit_user(user_id):
     form = AdminUserForm()
 
     if form.validate_on_submit():
-        if user.role != form.role.data:
+        role_changed = (user.role != form.role.data)
+        if role_changed:
             user.role = form.role.data
+
+        # --- A14: Log admin user edit ---
+        db.session.add(UserAction(
+            user=current_user,
+            action_type=UserAction.ADMIN_EDIT_USER,
+            target_type="User",
+            target_id=user.id,
+            details=form.justification.data
+        ))
+        # --------------------------------------------------------
+
         db.session.commit()
         flash("User updated successfully.")
         return redirect(url_for("admin_panel"))
@@ -281,3 +315,13 @@ def rate_joke(joke_id):
         form=form,
         joke=joke
     )
+
+
+@app.route("/my_activity")
+@login_required
+def my_activity():
+    actions = (UserAction.query
+               .filter_by(user=current_user)
+               .order_by(UserAction.timestamp.desc())
+               .all())
+    return render_template("my_activity.html", title="My Activity", actions=actions)
