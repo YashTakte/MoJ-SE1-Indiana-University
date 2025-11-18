@@ -181,8 +181,8 @@ def test_prune_history(client, app):
         # Ensure no old (pre-2025) logs remain, except the prune action itself
         old_remaining = [
             log for log in all_logs
-            if log.timestamp.date() < cutoff_date
-            and log.action_type != UserAction.ADMIN_PRUNE_LOG
+            if (log.timestamp.date() < cutoff_date
+                and log.action_type != UserAction.ADMIN_PRUNE_LOG)
         ]
         assert old_remaining == []
 
