@@ -1,5 +1,5 @@
 # moj/routes.py
-from flask import render_template, redirect, url_for, request, flash
+from flask import render_template, redirect, url_for, request, flash, make_response
 from flask_login import login_user, logout_user, current_user, login_required
 
 from moj import app, db
@@ -13,7 +13,11 @@ from moj.forms import (
     AdminJokeForm,
     AdminUserForm,
     RatingForm,
+    PruneHistoryForm,  
 )
+
+import csv
+import io
 
 
 @app.route("/")
@@ -171,7 +175,11 @@ def admin_panel():
     jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
 
     # New: audit log rows (only relevant admin actions)
-    admin_types = [UserAction.ADMIN_EDIT_JOKE, UserAction.ADMIN_EDIT_USER]
+    admin_types = [
+        UserAction.ADMIN_EDIT_JOKE,
+        UserAction.ADMIN_EDIT_USER,
+        UserAction.ADMIN_PRUNE_LOG,  # include prune history logs
+    ]
     actions = (UserAction.query
                .filter(UserAction.action_type.in_(admin_types))
                .order_by(UserAction.timestamp.desc())
@@ -325,3 +333,60 @@ def my_activity():
                .order_by(UserAction.timestamp.desc())
                .all())
     return render_template("my_activity.html", title="My Activity", actions=actions)
+
+
+# -----------------------------
+# EC1: Prune History (Admin)
+# -----------------------------
+@app.route("/admin/prune_history", methods=["GET", "POST"])
+@login_required
+@admin_required
+def prune_history():
+    form = PruneHistoryForm()
+    if form.validate_on_submit():
+        cutoff = form.date.data  # DateField
+        # delete logs older than cutoff
+        query = UserAction.query.filter(UserAction.timestamp < cutoff)
+        deleted_count = query.count()
+        query.delete(synchronize_session=False)
+        db.session.commit()
+
+        # log the prune operation itself
+        prune_action = UserAction(
+            user=current_user,
+            action_type=UserAction.ADMIN_PRUNE_LOG,
+            details=f"Pruned {deleted_count} logs before {cutoff} | Justification: {form.justification.data}",
+        )
+        db.session.add(prune_action)
+        db.session.commit()
+
+        flash("History pruned.", "success")
+        return redirect(url_for("admin_panel"))
+
+    return render_template("prune_history.html", title="Prune History", form=form)
+
+
+# -----------------------------
+# EC2: CSV Export Logs (Admin)
+# -----------------------------
+@app.route("/admin/export_logs")
+@login_required
+@admin_required
+def export_logs():
+    actions = UserAction.query.order_by(UserAction.timestamp.asc()).all()
+
+    output = io.StringIO()
+    writer = csv.writer(output)
+    writer.writerow(["Timestamp", "User", "Action Type", "Details"])
+    for a in actions:
+        writer.writerow([
+            a.timestamp,
+            a.user.username if a.user else "",
+            a.action_type,
+            a.details or "",
+        ])
+
+    response = make_response(output.getvalue())
+    response.headers["Content-Type"] = "text/csv"
+    response.headers["Content-Disposition"] = "attachment; filename=moj_logs.csv"
+    return response
