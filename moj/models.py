@@ -74,6 +74,7 @@ class UserAction(db.Model):
     CREATE_JOKE = "Create Joke"
     ADMIN_EDIT_JOKE = "Admin Edit Joke"
     ADMIN_EDIT_USER = "Admin Edit User"
+    ADMIN_PRUNE_LOG = "Admin Prune Log"  # for EC1 prune history
     # --- End Constants ---
 
     id = db.Column(db.Integer, primary_key=True)
