@@ -1,5 +1,5 @@
 from moj import db
-from moj.models import User, Joke
+from moj.models import User, Joke, UserAction
 
 
 def _login(client, username, password):
@@ -112,3 +112,31 @@ def test_cannot_delete_others_joke(client, app):
 
     with app.app_context():
         assert db.session.get(Joke, joke_id) is not None
+
+
+def _create_action(user, details):
+    a = UserAction(user=user, action_type=UserAction.CREATE_JOKE, details=details)
+    db.session.add(a)
+    db.session.commit()
+    return a
+
+def test_my_activity_page(client, app):
+    with app.app_context():
+        u1 = _create_user("u1", "u1@example.com", "p1")
+        u2 = _create_user("u2", "u2@example.com", "p2")
+
+        _create_action(u1, "u1-1")
+        _create_action(u1, "u1-2")
+        _create_action(u2, "u2-1")
+
+    _login(client, "u1", "p1")
+    resp = client.get("/my_activity")
+    assert resp.status_code == 200
+    body = resp.data
+
+    # u1’s actions visible
+    assert b"u1-1" in body
+    assert b"u1-2" in body
+
+    # u2’s action not visible
+    assert b"u2-1" not in body
