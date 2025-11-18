@@ -111,8 +111,8 @@ def test_user_cannot_use_admin_edit_route(client, app):
 def test_prune_history(client, app):
     """GIVEN an admin and 3 old logs + 2 recent logs,
     WHEN they POST to /admin/prune_history with cutoff 2025-01-01,
-    THEN 3 old logs are deleted, 2 recent logs remain, and
-         1 prune log is created (total 3 logs).
+    THEN 3 old logs are deleted, 2 recent logs remain,
+         plus the login log and the prune log.
     """
     with app.app_context():
         user, admin = make_users()
@@ -160,7 +160,7 @@ def test_prune_history(client, app):
         db.session.add_all(old_logs + new_logs)
         db.session.commit()
 
-    # Login as admin
+    # Login as admin (creates a LOGIN log)
     client.post('/login', data={'username': 'admin', 'password': 'a'})
 
     # Post prune history form: delete logs before 2025-01-01
@@ -173,24 +173,24 @@ def test_prune_history(client, app):
 
     with app.app_context():
         all_logs = UserAction.query.order_by(UserAction.timestamp.asc()).all()
-        # 2 recent logs + 1 prune log
-        assert len(all_logs) == 3
+        # 2 recent logs + 1 login log + 1 prune log = 4 logs total
+        assert len(all_logs) == 4
 
-        # Ensure no logs before 2025-01-01 remain
         cutoff = datetime(2025, 1, 1, tzinfo=UTC)
+
+        # Ensure no old (pre-2025) logs remain, except the prune action itself (which is post-cutoff)
         old_remaining = [
             log for log in all_logs
             if log.timestamp < cutoff and log.action_type != UserAction.ADMIN_PRUNE_LOG
         ]
         assert old_remaining == []
 
-        # Check prune history log exists
+        # Check prune history log exists and contains details
         prune_log = UserAction.query.filter_by(
             action_type=UserAction.ADMIN_PRUNE_LOG
         ).first()
         assert prune_log is not None
         assert "Justification: cleanup" in (prune_log.details or "")
-        # Deleted count should be mentioned (not strictly required, but nice to check)
         assert "Pruned 3 logs" in (prune_log.details or "")
 
 
