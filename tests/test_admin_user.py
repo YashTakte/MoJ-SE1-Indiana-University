@@ -31,7 +31,10 @@ def test_admin_can_edit_user_role(client, app):
         assert changed.role == "admin"
 
         # --- verify a log was created ---
-        log = UserAction.query.order_by(UserAction.id.desc()).first()
+        actions = UserAction.query.order_by(UserAction.id.asc()).all()
+        assert len(actions) >= 1  # at least one log from this test run
+
+        log = actions[-1]  # most recent action
         assert log is not None
         assert log.action_type == UserAction.ADMIN_EDIT_USER
         assert log.target_type == "User"
