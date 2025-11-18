@@ -26,6 +26,14 @@
   <hr>
 
   <h2>Admin Audit Log</h2>
+
+  <!-- EC Links: Prune History + Export Logs -->
+  <div style="margin-bottom: 1rem;">
+    <a href="{{ url_for('prune_history') }}">Prune History</a>
+    |
+    <a href="{{ url_for('export_logs') }}">Export Logs (CSV)</a>
+  </div>
+
   <table border="1" style="width:100%;">
     <thead>
       <tr style="background:#f0f0f0;">
