@@ -1,5 +1,5 @@
 from moj import db
-from moj.models import User
+from moj.models import User, UserAction
 
 
 def make_users():
