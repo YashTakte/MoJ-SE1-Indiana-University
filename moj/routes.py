@@ -13,7 +13,7 @@ from moj.forms import (
     AdminJokeForm,
     AdminUserForm,
     RatingForm,
-    PruneHistoryForm,  
+    PruneHistoryForm,
 )
 
 import csv
@@ -355,7 +355,10 @@ def prune_history():
         prune_action = UserAction(
             user=current_user,
             action_type=UserAction.ADMIN_PRUNE_LOG,
-            details=f"Pruned {deleted_count} logs before {cutoff} | Justification: {form.justification.data}",
+            details=(
+                f"Pruned {deleted_count} logs before {cutoff} | "
+                f"Justification: {form.justification.data}"
+            ),
         )
         db.session.add(prune_action)
         db.session.commit()
