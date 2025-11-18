@@ -1,3 +1,5 @@
+from datetime import datetime, UTC  # for EC1 timestamps
+
 from moj import db
 from moj.models import User, Joke, UserAction
 
@@ -101,3 +103,135 @@ def test_user_cannot_use_admin_edit_route(client, app):
     with app.app_context():
         joke = Joke.query.get_or_404(joke_id)
     assert joke.body == 'Original joke'
+
+
+# -------------------------------------------------
+# EC1: Prune History
+# -------------------------------------------------
+def test_prune_history(client, app):
+    """GIVEN an admin and 3 old logs + 2 recent logs,
+    WHEN they POST to /admin/prune_history with cutoff 2025-01-01,
+    THEN 3 old logs are deleted, 2 recent logs remain, and
+         1 prune log is created (total 3 logs).
+    """
+    with app.app_context():
+        user, admin = make_users()
+        db.session.add_all([user, admin])
+        db.session.commit()
+
+        # Create 3 logs before 2025-01-01
+        old_logs = [
+            UserAction(
+                user=admin,
+                action_type=UserAction.CREATE_JOKE,
+                timestamp=datetime(2024, 1, 1, tzinfo=UTC),
+                details="old-1",
+            ),
+            UserAction(
+                user=admin,
+                action_type=UserAction.CREATE_JOKE,
+                timestamp=datetime(2024, 6, 1, tzinfo=UTC),
+                details="old-2",
+            ),
+            UserAction(
+                user=admin,
+                action_type=UserAction.CREATE_JOKE,
+                timestamp=datetime(2024, 12, 31, tzinfo=UTC),
+                details="old-3",
+            ),
+        ]
+
+        # Create 2 logs on/after 2025-01-02
+        new_logs = [
+            UserAction(
+                user=admin,
+                action_type=UserAction.CREATE_JOKE,
+                timestamp=datetime(2025, 1, 2, tzinfo=UTC),
+                details="new-1",
+            ),
+            UserAction(
+                user=admin,
+                action_type=UserAction.CREATE_JOKE,
+                timestamp=datetime(2025, 2, 1, tzinfo=UTC),
+                details="new-2",
+            ),
+        ]
+
+        db.session.add_all(old_logs + new_logs)
+        db.session.commit()
+
+    # Login as admin
+    client.post('/login', data={'username': 'admin', 'password': 'a'})
+
+    # Post prune history form: delete logs before 2025-01-01
+    resp = client.post(
+        '/admin/prune_history',
+        data={'date': '2025-01-01', 'justification': 'cleanup'},
+        follow_redirects=True,
+    )
+    assert resp.status_code == 200
+
+    with app.app_context():
+        all_logs = UserAction.query.order_by(UserAction.timestamp.asc()).all()
+        # 2 recent logs + 1 prune log
+        assert len(all_logs) == 3
+
+        # Ensure no logs before 2025-01-01 remain
+        cutoff = datetime(2025, 1, 1, tzinfo=UTC)
+        old_remaining = [
+            log for log in all_logs
+            if log.timestamp < cutoff and log.action_type != UserAction.ADMIN_PRUNE_LOG
+        ]
+        assert old_remaining == []
+
+        # Check prune history log exists
+        prune_log = UserAction.query.filter_by(
+            action_type=UserAction.ADMIN_PRUNE_LOG
+        ).first()
+        assert prune_log is not None
+        assert "Justification: cleanup" in (prune_log.details or "")
+        # Deleted count should be mentioned (not strictly required, but nice to check)
+        assert "Pruned 3 logs" in (prune_log.details or "")
+
+
+# -------------------------------------------------
+# EC2: CSV Export
+# -------------------------------------------------
+def test_csv_export(client, app):
+    """GIVEN an admin and 2 logs,
+    WHEN they GET /admin/export_logs,
+    THEN they get a CSV download with a header and both logs.
+    """
+    with app.app_context():
+        user, admin = make_users()
+        db.session.add_all([user, admin])
+        db.session.commit()
+
+        # Create 2 logs to be exported
+        log1 = UserAction(
+            user=admin,
+            action_type=UserAction.LOGIN,
+            details="admin login",
+        )
+        log2 = UserAction(
+            user=user,
+            action_type=UserAction.CREATE_JOKE,
+            details="user joke",
+        )
+        db.session.add_all([log1, log2])
+        db.session.commit()
+
+    # Login as admin
+    client.post('/login', data={'username': 'admin', 'password': 'a'})
+
+    resp = client.get('/admin/export_logs')
+    assert resp.status_code == 200
+    assert resp.headers['Content-Type'] == 'text/csv'
+    assert 'attachment; filename=moj_logs.csv' in resp.headers['Content-Disposition']
+
+    data = resp.data
+    # CSV header row
+    assert b"Timestamp,User,Action Type,Details" in data
+    # Some evidence that both logs are present
+    assert b"admin login" in data
+    assert b"user joke" in data
