@@ -144,3 +144,4 @@ def test_login_creates_log_entry(client, app):
         assert log is not None
         assert log.action_type == UserAction.LOGIN
         assert log.user_id == uid
+        assert log.user.username == 'logintest'
