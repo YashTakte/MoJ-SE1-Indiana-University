@@ -243,3 +243,21 @@
     * QA Crew: `@github-lelluri`
 * **Summary of Work:** We introduced a unified `UserAction` audit model with class constants and refactored `admin_edit_joke` to persist justification text as a log entry. The admin panel now renders a chronological audit log of privileged actions, and tests were updated to assert log creation and contents.
 * **Evidence & Reflection:** The `UserAction` table records who did what, when, and to which target, which improves traceability and accountability. Key questions we discussed: data ownership and retention (how long to keep logs and who can access them), privacy/compliance (PII minimization, honoring deletion requests/right-to-be-forgotten), performance/scale (indexing, archiving, partitioning once logs reach billions of rows), security (protecting log integrity and preventing tampering), and governance (clear policies for when logs are reviewed and by whom).
+
+---
+
+#### HW 9 (A14): The Full-Stack Logger
+* **Date:** 2025-11-XX
+* **Chosen PR:** 
+* **Justification:** We chose this PR because it cleanly implemented all required A14 tasks plus both extra credit features, with full test coverage (including new tests for login logging, admin user edits, My Activity, prune history, and CSV export) and no flake8 style issues. It also had the smallest diff needed to complete the assignment and kept the routes, models, forms, and templates consistent with the existing code style.
+
+* **Individual Contributions:**
+  * @github-ytakte: 
+  * @github-shahshan: 
+  * @github-lelluri: 
+  * @github-perezand: 
+  * @github-ntuhl: 
+
+* **Reflection:** This assignment showed how one flexible model (`UserAction`) can be “hooked” into multiple parts of the app to power both admin tooling and user-facing features like My Activity. The trickiest part was getting the extra-credit prune history behavior and tests right while keeping timestamps, filters, and style (flake8) consistent with the rest of the codebase.
+
+---
