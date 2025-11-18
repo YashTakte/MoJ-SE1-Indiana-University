@@ -1,4 +1,4 @@
-from datetime import datetime, UTC  # for EC1 timestamps
+from datetime import datetime, date  # for EC1 timestamps
 
 from moj import db
 from moj.models import User, Joke, UserAction
@@ -119,40 +119,40 @@ def test_prune_history(client, app):
         db.session.add_all([user, admin])
         db.session.commit()
 
-        # Create 3 logs before 2025-01-01
+        # Create 3 logs before 2025-01-01 (naive datetimes)
         old_logs = [
             UserAction(
                 user=admin,
                 action_type=UserAction.CREATE_JOKE,
-                timestamp=datetime(2024, 1, 1, tzinfo=UTC),
+                timestamp=datetime(2024, 1, 1),
                 details="old-1",
             ),
             UserAction(
                 user=admin,
                 action_type=UserAction.CREATE_JOKE,
-                timestamp=datetime(2024, 6, 1, tzinfo=UTC),
+                timestamp=datetime(2024, 6, 1),
                 details="old-2",
             ),
             UserAction(
                 user=admin,
                 action_type=UserAction.CREATE_JOKE,
-                timestamp=datetime(2024, 12, 31, tzinfo=UTC),
+                timestamp=datetime(2024, 12, 31),
                 details="old-3",
             ),
         ]
 
-        # Create 2 logs on/after 2025-01-02
+        # Create 2 logs on/after 2025-01-02 (naive datetimes)
         new_logs = [
             UserAction(
                 user=admin,
                 action_type=UserAction.CREATE_JOKE,
-                timestamp=datetime(2025, 1, 2, tzinfo=UTC),
+                timestamp=datetime(2025, 1, 2),
                 details="new-1",
             ),
             UserAction(
                 user=admin,
                 action_type=UserAction.CREATE_JOKE,
-                timestamp=datetime(2025, 2, 1, tzinfo=UTC),
+                timestamp=datetime(2025, 2, 1),
                 details="new-2",
             ),
         ]
@@ -173,15 +173,16 @@ def test_prune_history(client, app):
 
     with app.app_context():
         all_logs = UserAction.query.order_by(UserAction.timestamp.asc()).all()
-        # 2 recent logs + 1 login log + 1 prune log = 4 logs total
+        # Expect: 2 recent logs + 1 login log + 1 prune log = 4 logs total
         assert len(all_logs) == 4
 
-        cutoff = datetime(2025, 1, 1, tzinfo=UTC)
+        cutoff_date = date(2025, 1, 1)
 
-        # Ensure no old (pre-2025) logs remain, except the prune action itself (which is post-cutoff)
+        # Ensure no old (pre-2025) logs remain, except the prune action itself
         old_remaining = [
             log for log in all_logs
-            if log.timestamp < cutoff and log.action_type != UserAction.ADMIN_PRUNE_LOG
+            if log.timestamp.date() < cutoff_date
+            and log.action_type != UserAction.ADMIN_PRUNE_LOG
         ]
         assert old_remaining == []
 
