@@ -120,6 +120,7 @@ def _create_action(user, details):
     db.session.commit()
     return a
 
+
 def test_my_activity_page(client, app):
     with app.app_context():
         u1 = _create_user("u1", "u1@example.com", "p1")
