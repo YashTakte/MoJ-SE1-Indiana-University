@@ -71,7 +71,6 @@ def test_admin_can_edit_joke_route(client, app):
                .filter_by(action_type=UserAction.ADMIN_EDIT_JOKE)
                .order_by(UserAction.timestamp.desc())
                .first())
-        
         assert log is not None
         assert log.action_type == UserAction.ADMIN_EDIT_JOKE
         assert log.target_type == "Joke"
