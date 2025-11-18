@@ -381,9 +381,14 @@ def export_logs():
     output = io.StringIO()
     writer = csv.writer(output)
     writer.writerow(["Timestamp", "User", "Action Type", "Details"])
+
     for a in actions:
+        if a.timestamp is not None:
+            ts = a.timestamp.strftime("%Y-%m-%d %H:%M:%S")
+        else:
+            ts = ""
         writer.writerow([
-            a.timestamp,
+            ts,
             a.user.username if a.user else "",
             a.action_type,
             a.details or "",
