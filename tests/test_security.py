@@ -2,6 +2,7 @@ from moj import db
 from moj.models import User, Joke
 import pytest
 
+
 # Helper fixture to log in a user
 @pytest.fixture
 def logged_in_user(client, app):
@@ -13,6 +14,7 @@ def logged_in_user(client, app):
 
     client.post('/login', data={'username': 'test', 'password': 'a'})
     return user
+
 
 def test_xss_attack_is_escaped(client, app, logged_in_user):
     """
