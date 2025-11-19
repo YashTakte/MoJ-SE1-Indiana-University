@@ -1,5 +1,5 @@
 # tests/test_auth.py
-from moj.models import User
+from moj.models import User, UserAction
 from moj import db
 
 
@@ -122,3 +122,26 @@ def test_change_password_rejects_weak_password(client, app):
     )
     assert resp.status_code == 200
     assert b'Password must be at least 15 characters long' in resp.data
+
+
+def test_login_creates_log_entry(client, app):
+    with app.app_context():
+        u = User(username='logintest', email='logintest@example.com')
+        u.set_password('pw123')
+        db.session.add(u)
+        db.session.commit()
+        uid = u.id
+
+    resp = client.post(
+        '/login',
+        data={'username': 'logintest', 'password': 'pw123'},
+        follow_redirects=True,
+    )
+    assert resp.status_code == 200
+
+    with app.app_context():
+        log = UserAction.query.order_by(UserAction.id.desc()).first()
+        assert log is not None
+        assert log.action_type == UserAction.LOGIN
+        assert log.user_id == uid
+        assert log.user.username == 'logintest'

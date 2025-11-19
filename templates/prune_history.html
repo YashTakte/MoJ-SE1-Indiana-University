@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Prune Log History</h1>
+  <p>Delete old UserAction logs before a chosen date. This action will itself be logged.</p>
+
+  <form method="POST">
+    {{ form.hidden_tag() }}
+
+    <div style="margin-bottom: 1rem;">
+      <label for="date">{{ form.date.label }}</label><br>
+      {{ form.date(id="date") }}
+      {% for error in form.date.errors %}
+        <div style="color:red;">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    <div style="margin-bottom: 1rem;">
+      <label for="justification">{{ form.justification.label }}</label><br>
+      {{ form.justification(id="justification", rows="4", cols="60") }}
+      {% for error in form.justification.errors %}
+        <div style="color:red;">{{ error }}</div>
+      {% endfor %}
+    </div>
+
+    {{ form.submit() }}
+  </form>
+{% endblock %}
