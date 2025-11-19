@@ -6,6 +6,7 @@ from wtforms import StringField, PasswordField, BooleanField, SubmitField, Selec
 from wtforms.validators import DataRequired, ValidationError, Email, EqualTo
 from wtforms import TextAreaField
 from wtforms.validators import Length
+from wtforms.fields import DateField  # A14 EC1: for PruneHistoryForm
 from moj.models import User
 
 
@@ -101,3 +102,13 @@ class RatingForm(FlaskForm):
         coerce=int
     )
     submit = SubmitField('Submit Rating')
+
+
+class PruneHistoryForm(FlaskForm):
+    """Form for admins to prune old UserAction logs."""
+    date = DateField('Delete logs before', validators=[DataRequired()])
+    justification = TextAreaField(
+        'Justification',
+        validators=[DataRequired(), Length(min=5, max=256)],
+    )
+    submit = SubmitField('Prune History')

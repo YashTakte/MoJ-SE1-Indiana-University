@@ -1,5 +1,5 @@
 from moj import db
-from moj.models import User
+from moj.models import User, UserAction
 
 
 def make_users():
@@ -29,6 +29,17 @@ def test_admin_can_edit_user_role(client, app):
     with app.app_context():
         changed = User.query.get(target_id)
         assert changed.role == "admin"
+
+        # --- verify a log was created ---
+        actions = UserAction.query.order_by(UserAction.id.asc()).all()
+        assert len(actions) >= 1  # at least one log from this test run
+
+        log = actions[-1]  # most recent action
+        assert log is not None
+        assert log.action_type == UserAction.ADMIN_EDIT_USER
+        assert log.target_type == "User"
+        assert log.target_id == target_id
+        assert "Promoting" in (log.details or "")
 
 
 def test_user_cannot_edit_user_role(client, app):

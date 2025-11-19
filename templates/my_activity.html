@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>My Activity</h1>
+  <p>Recent actions for <strong>{{ current_user.username }}</strong></p>
+
+  <table border="1" style="width:100%;">
+    <thead>
+      <tr style="background:#f0f0f0;">
+        <th>Timestamp</th>
+        <th>Action</th>
+        <th>Target</th>
+        <th>Details</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for action in actions %}
+        <tr>
+          <td>{{ action.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+          <td>{{ action.action_type }}</td>
+          <td>
+            {% if action.target_type %}
+              {{ action.target_type }} #{{ action.target_id }}
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td>{{ action.details or '' }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" style="text-align:center;">No activity yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
