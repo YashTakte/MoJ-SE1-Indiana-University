@@ -11,7 +11,7 @@ _default_sqlite_uri = f"sqlite:///{os.path.join(basedir, 'moj.db')}"
 class Config:
     DEBUG = True
     TESTING = False
-    SECRET_KEY = os.environ.get("SECRET_KEY") or "you-will-never-guess-this-secret"
+    SECRET_KEY = os.environ.get("SECRET_KEY")
 
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or _default_sqlite_uri
     SQLALCHEMY_TRACK_MODIFICATIONS = False
