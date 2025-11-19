@@ -261,3 +261,15 @@
 * **Reflection:** This assignment showed how one flexible model (`UserAction`) can be “hooked” into multiple parts of the app to power both admin tooling and user-facing features like My Activity. The trickiest part was getting the extra-credit prune history behavior and tests right while keeping timestamps, filters, and style (flake8) consistent with the rest of the codebase.
 
 ---
+
+#### ICE 14: "Paying Our Debt" (Security Refactor & Testing)
+* **Date:** 2025-11-19
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Roles:**
+    * Repo Admin: `@github-ytakte`
+    * Process Lead: `@github-shahshan`, `@github-lelluri`
+    * QA Crew: `@github-perezand`, `@github-ntuhl`
+* **Summary of Work:** Refactored the app to securely load the SECRET_KEY from the .env file instead of a hardcoded fallback, paying off our technical debt. Added a new security test (`test_xss_attack_is_escaped`) to prove that jokes containing `<script>` tags are safely escaped and not executed as XSS.
+* **Evidence & Reflection:** Jinja2 currently escapes HTML by default, but this test protects us from future changes where someone might accidentally disable escaping (for example, by using the `|safe` filter or rendering raw HTML). If a future refactor reintroduces an XSS vulnerability, this test will fail immediately, giving us an early warning before insecure code is deployed.
+
+---
