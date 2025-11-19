@@ -49,3 +49,10 @@ To avoid painting themselves into a corner, they could:
 This way, they solve today’s problem (non-technical users editing config easily) while keeping a clear path to a 12-Factor setup later.
 
 ---
+
+
+
+---
+
+## Team Reflection
+As a team, our main takeaway is that the 12-Factor App rules are **excellent defaults for cloud-native SaaS apps**, but they are not sacred laws for every situation. For small tools, desktop apps, lab software, or internal scripts, breaking the rules can be a smart, pragmatic choice as long as we understand the trade-offs and keep a path open to evolve the design if the system needs to scale or become more critical in the future.
