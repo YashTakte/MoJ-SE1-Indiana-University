@@ -247,12 +247,12 @@
 ---
 
 #### HW 9 (A14): The Full-Stack Logger
-* **Date:** 2025-11-XX
-* **Chosen PR:** 
+* **Date:** 2025-11-19
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/52
 * **Justification:** We chose this PR because it cleanly implemented all required A14 tasks plus both extra credit features, with full test coverage (including new tests for login logging, admin user edits, My Activity, prune history, and CSV export) and no flake8 style issues. It also had the smallest diff needed to complete the assignment and kept the routes, models, forms, and templates consistent with the existing code style.
 
 * **Individual Contributions:**
-  * @github-ytakte: 
+  * @github-ytakte: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/52 
   * @github-shahshan: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/50 
   * @github-lelluri: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/51
   * @github-perezand: https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/49 
