@@ -49,9 +49,34 @@ To avoid painting themselves into a corner, they could:
 This way, they solve today’s problem (non-technical users editing config easily) while keeping a clear path to a 12-Factor setup later.
 
 ---
-
-
-
+## 4. Rule X – Dev/Prod Parity
+**Author:** @github-perezand
+### The Rule
+Rule X: **Dev/Prod parity** says development, staging, and production should be kept as similar as possible in terms of code, dependencies, and environment. The goal is to avoid the classic “it works on my machine but not in production” problem. :contentReference[oaicite:3]{index=3}
+### The “Good” Violation
+Imagine a **small internal reporting tool** for a big company’s finance team:
+- Developers work on macOS or Windows laptops using **SQLite** for convenience.
+- Production uses a big **Oracle** database inside the corporate network with strict security and slow access.
+- The dev environment is intentionally “lighter” and faster than production because getting full Oracle access on every laptop would be painful, expensive, and require lots of approvals.
+So dev and prod are **not** similar: different databases, different performance characteristics, and sometimes different schemas.
+### The Rationale (The “Why”)
+For this company, violating Dev/Prod parity is a trade they accept:
+- Giving every dev a full Oracle environment is too costly and slow.
+- The reporting tool is not customer-facing; downtime is annoying but not catastrophic.
+- Developers can move faster locally with SQLite and only test on Oracle in a shared staging environment later.
+This lets them keep development friction low while still respecting corporate security policies.
+### The Trade-off
+By doing this, they accept some clear risks:
+- **Subtle bugs** that appear only on Oracle (different SQL dialect, transaction semantics, indexing behavior).
+- **Performance surprises**: what is fast on SQLite might be slow on Oracle with huge datasets.
+- More time spent debugging environment-specific issues late in the process.
+The team saves time early but may pay for it later in production issues.
+### The “Forward-Thinking” Path (Bonus)
+To make this less risky:
+- Use an ORM or database abstraction layer to reduce vendor-specific SQL.
+- Maintain a **staging environment** that is as close to production as possible, and test there regularly.
+- Add automated tests that run against Oracle on CI (even if they’re slower) for critical queries.
+They still violate Dev/Prod parity day-to-day, but they keep a clear path to higher parity (and fewer surprises) as the tool becomes more important.
 ---
 
 ## Team Reflection
