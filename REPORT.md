@@ -78,6 +78,35 @@ To make this less risky:
 - Add automated tests that run against Oracle on CI (even if they’re slower) for critical queries.
 They still violate Dev/Prod parity day-to-day, but they keep a clear path to higher parity (and fewer surprises) as the tool becomes more important.
 ---
+## 5. Rule XI – Logs
+**Author:** @github-ntuhl
+### The Rule
+Rule XI: **Logs** says that an app should treat logs as **event streams** and write them to stdout (the console), letting the platform or log system collect and store them. The app itself should not try to manage log files or rotate them. :contentReference[oaicite:4]{index=4}
+### The “Good” Violation
+Consider a **standalone desktop design tool** used by a freelance graphic designer:
+- The app writes a **local `app.log` file** in the user’s home directory.
+- When something goes wrong, the designer emails that log file to the developer.
+- There is no central logging service, no containers, and no cloud infrastructure.
+This clearly violates the “logs to stdout, let the platform collect” rule, but for a single-user desktop app, it makes sense.
+### The Rationale (The “Why”)
+For this situation:
+- There is **no “platform”** like Kubernetes or Heroku that can aggregate stdout.
+- The user and developer both understand the idea of “a log file” that can be attached to an email.
+- The cost of setting up a remote logging service for one desktop app is unnecessary.
+Writing to a local file is the simplest, most practical option.
+### The Trade-off
+However, this approach gives up:
+- **Centralization**: if the app ever gets thousands of users, logs scattered across laptops are basically unusable for monitoring.
+- **Real-time monitoring**: the developer only sees logs when users report issues.
+- **Durability**: users might delete logs accidentally; there is no guaranteed retention policy.
+This is okay for a small app with a small user base, but problematic if the app grows.
+### The “Forward-Thinking” Path (Bonus)
+To stay flexible:
+- Use a proper logging framework (e.g., Python `logging`) instead of bare `print()` statements.
+- Configure the logger to write to a local file today, but keep the handler configurable.
+- In a future “pro” or cloud-connected version, they can swap the handler to send logs to a remote service (e.g., via HTTP) without changing application code.
+This keeps today’s simple setup but makes it much easier to evolve into a 12-Factor-style log stream later.
+---
 
 ## Team Reflection
 As a team, our main takeaway is that the 12-Factor App rules are **excellent defaults for cloud-native SaaS apps**, but they are not sacred laws for every situation. For small tools, desktop apps, lab software, or internal scripts, breaking the rules can be a smart, pragmatic choice as long as we understand the trade-offs and keep a path open to evolve the design if the system needs to scale or become more critical in the future.
