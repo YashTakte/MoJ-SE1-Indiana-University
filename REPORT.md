@@ -49,6 +49,43 @@ To avoid painting themselves into a corner, they could:
 This way, they solve today’s problem (non-technical users editing config easily) while keeping a clear path to a 12-Factor setup later.
 
 ---
+
+## 3. Rule V – Build, Release, Run
+**Author:** @github-lelluri
+### The Rule
+Rule V: **Build, Release, Run** says that deployment should be a clean pipeline with three separate steps:
+1. **Build** – turn source code into a build artifact.
+2. **Release** – combine that artifact with config to make a release.
+3. **Run** – run that release in production. :contentReference[oaicite:2]{index=2}
+The key idea is that you don’t modify code or config “live” on a running system.
+### The “Good” Violation
+A clear “good” violation is a **single-player indie game** during active development. The small studio uses a live-edit workflow inside the game engine:
+- Designers and devs open the Unity/Unreal editor.
+- They tweak game scripts, assets, balance numbers directly in the editor while the game is running in “Play” mode.
+- Sometimes they even ship **small patches** by directly copying updated scripts or asset bundles onto players’ machines, without a formal “build–release–run” pipeline.
+This clearly mixes build, release, and run, but it’s common in early-stage game development.
+### The Rationale (The “Why”)
+For this team, strict separation would slow them down:
+- Rapid iteration is crucial; being able to **change things while the game is running** is a huge productivity boost.
+- They may not need multiple environments (dev/staging/prod). Often there’s just “dev build” and “public build.”
+- Their main concern is **game feel and fun**, not cloud-native deployment.
+This violation is pragmatic for a small game team because it maximizes learning speed and reduces overhead while the game is still evolving.
+### The Trade-off
+However, they give up:
+- **Repeatability**: if changes are made directly on a running system or patched manually, it can be hard to reproduce the exact state later.
+- **Auditability**: there is no clear history of what change went into which “release.”
+- **Automation**: it’s harder to automate testing, rollbacks, or blue/green deployments when there’s no clear “build artifact” and “release” concept.
+If the game grows into a live-service MMO or needs frequent online updates, this approach becomes dangerous.
+### The “Forward-Thinking” Path (Bonus)
+They could introduce some discipline without losing their fast iteration:
+- Keep the **rapid engine workflow** for development, but make sure all changes land in version control.
+- Define a lightweight build script that produces a **named release** (e.g., `build-2025-11-20_v17`).
+- Use a simple release log or tag in Git to record which commit produced which build.
+- For live service or multiplayer modes, always deploy from a **build artifact**, not from ad-hoc patches.
+This way they keep their fast feedback loop but are better prepared if the game becomes a long-term, live-operated product.
+
+---
+
 ## 4. Rule X – Dev/Prod Parity
 **Author:** @github-perezand
 ### The Rule
