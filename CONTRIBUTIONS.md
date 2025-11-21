@@ -273,3 +273,21 @@
 * **Evidence & Reflection:** Jinja2 currently escapes HTML by default, but this test protects us from future changes where someone might accidentally disable escaping (for example, by using the `|safe` filter or rendering raw HTML). If a future refactor reintroduces an XSS vulnerability, this test will fail immediately, giving us an early warning before insecure code is deployed.
 
 ---
+
+#### HW 7: Pragmatic Engineering (A 12-Factor App Analysis)
+* **Date:** 2025-11-XX
+* **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
+* **Link to Final Report:** [REPORT.md](./REPORT.md)
+
+* **Assigned Rules:**
+    * `@github-ytakte`: Rule III - Config
+    * `@github-shahshan`: Rule IV - Backing Services
+    * `@github-lelluri`: Rule V - Build, Release, Run
+    * `@github-perezand`: Rule X - Dev/Prod Parity
+    * `@github-ntuhl`: Rule XI - Logs
+
+* **Summary of Work:** Each team member analyzed one 12-Factor rule and found a realistic scenario where breaking that rule is actually a reasonable engineering choice. We used AI to help with brainstorming, but we wrote our own explanations of why the violation makes sense and what the trade-offs are.
+
+* **Evidence & Reflection:** Writing this report helped us stop thinking about the 12-Factor App as a strict checklist and start seeing it as a set of strong defaults. We learned that it’s okay to be pragmatic and break a rule when the context is small, offline, or tightly constrained, as long as we stay honest about the risks and keep a forward-thinking path open in case the app needs to scale or move to the cloud later.
+
+---
