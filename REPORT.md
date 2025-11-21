@@ -50,6 +50,34 @@ This way, they solve today’s problem (non-technical users editing config easil
 
 ---
 
+## 2. Rule IV – Backing Services (Treat backing services as attached resources)
+**Author:** @github-shahshan
+### The Rule
+Rule IV: **Backing services** says that things like databases, caches, message queues, and email services should be treated as **attached resources** — the app should not care if the database is local or remote, or if it’s MySQL today and PostgreSQL tomorrow. Connection details belong in config, not hard-coded assumptions about “the one database on this machine.” :contentReference[oaicite:1]{index=1}
+### The “Good” Violation
+Consider a **single-user scientific lab tool** that runs on one dedicated workstation in a research lab. It uses **a local PostgreSQL instance** installed on the same machine and talks to `localhost:5432` using a hard-coded connection string in the app.
+The app is only used on that one workstation. It collects data from lab instruments plugged into that computer. There’s no plan (for now) to run multiple copies or access it over the network.
+### The Rationale (The “Why”)
+Treating the database as a “baked-in” part of the machine is actually pragmatic here:
+- The lab **does not have a full-time DevOps team**; asking them to manage separate “resource URLs” per environment is overkill.
+- The workstation is **physically secured** in the lab; everything runs on that one box.
+- Hard-coding `localhost` Postgres simplifies setup: install the app, install Postgres, done. No surprise extra connection-level config.
+For this narrow use case, putting effort into making the database swappable or externally configured would add complexity without clear benefit.
+### The Trade-off
+By treating the DB as a fixed local dependency instead of an attached resource, they give up:
+- **Easy migration**: moving the database to a new server later will require code changes, not just config changes.
+- **Scaling**: they cannot easily move to multiple app instances sharing a managed cloud database.
+- **Resilience**: all eggs are on one machine. Hardware failure means both app and data are down.
+These risks are acceptable as long as the “one workstation” assumption holds, but become serious if the project grows.
+### The “Forward-Thinking” Path (Bonus)
+They can hedge their bets by:
+- Wrapping the DB connection setup in a small function that **reads connection info from config**, not from scattered literals.
+- Today, that config might still say `host=localhost`, `port=5432`, but it’s at least one place to change later.
+- Avoid writing SQL that relies on weird local-only behavior, and keep DB access in a single layer (e.g., a “repository” module).
+If the lab later wants to migrate to a managed Postgres instance or a shared server, they can update configuration and perhaps a small DB layer, not the entire app.
+---
+
+
 ## 3. Rule V – Build, Release, Run
 **Author:** @github-lelluri
 ### The Rule
