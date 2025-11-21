@@ -275,7 +275,7 @@
 ---
 
 #### HW 7: Pragmatic Engineering (A 12-Factor App Analysis)
-* **Date:** 2025-11-XX
+* **Date:** 2025-11-20
 * **Team Members Present:** `@github-ytakte`, `@github-shahshan`, `@github-lelluri`, `@github-perezand`, `@github-ntuhl`
 * **Link to Final Report:** [REPORT.md](./REPORT.md)
 
