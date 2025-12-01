@@ -1,7 +1,7 @@
 from moj import db, login
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
-from datetime import datetime, UTC
+from datetime import datetime
 from sqlalchemy.sql import func
 
 
@@ -25,7 +25,7 @@ class User(UserMixin, db.Model):
 
     # New methods from Lecture 5
     def set_password(self, password):
-        self.password_hash = generate_password_hash(password)
+        self.password_hash = generate_password_hash(password, method="pbkdf2:sha256")
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
@@ -38,7 +38,7 @@ class Joke(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     body = db.Column(db.String(280), nullable=False)
     timestamp = db.Column(
-        db.DateTime, index=True, default=lambda: datetime.now(UTC)
+        db.DateTime, index=True, default=lambda: datetime.utcnow()
     )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
 
@@ -59,7 +59,7 @@ class Rating(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     score = db.Column(db.Integer, index=True, nullable=False)
     timestamp = db.Column(
-        db.DateTime, index=True, default=lambda: datetime.now(UTC)
+        db.DateTime, index=True, default=lambda: datetime.utcnow()
     )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     joke_id = db.Column(db.Integer, db.ForeignKey('joke.id'))
@@ -78,7 +78,7 @@ class UserAction(db.Model):
     # --- End Constants ---
 
     id = db.Column(db.Integer, primary_key=True)
-    timestamp = db.Column(db.DateTime, index=True, default=lambda: datetime.now(UTC))
+    timestamp = db.Column(db.DateTime, index=True, default=lambda: datetime.utcnow())
 
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     user = db.relationship('User')

@@ -291,3 +291,24 @@
 * **Evidence & Reflection:** Writing this report helped us stop thinking about the 12-Factor App as a strict checklist and start seeing it as a set of strong defaults. We learned that it’s okay to be pragmatic and break a rule when the context is small, offline, or tightly constrained, as long as we stay honest about the risks and keep a forward-thinking path open in case the app needs to scale or move to the cloud later.
 
 ---
+
+#### ICE 15: "Shipping Containers"
+* **Date:** 2025-12-01
+* **Roles:**
+    * Repo Admin: `@github-ytakte`
+    * Dev Crew (Systems): `@github-shahshan`
+    * Process Lead (Ops): `@github-lelluri`
+    * QA Crew: `@github-perezand`, `@github-ntuhl`
+* **Summary:** Containerized the MoJ app using Docker and Docker Compose. Added PostgreSQL as the backing database, ran Alembic migrations inside the `web` container, and verified that user/joke data persists across `docker-compose down` / `up`.
+* **Evidence:**
+    * **Screenshot of `docker ps` showing `web` and `db` containers running:**
+
+      ![Screenshot 2025-12-01 165414](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/assets/29249/121060a4-e308-4d82-bf3f-6cfdba90b072)
+
+    * **Screenshot of the app running on `http://localhost:5000` with a logged-in user and a joke visible:**
+ 
+      ![Screenshot 2025-12-01 165340](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/assets/29249/2ea8add8-6b47-4beb-9006-bb9c79da5098)
+      
+* **Reflection:** We used `--host=0.0.0.0` so Flask listens on all network interfaces inside the container; if we only listened on `127.0.0.1`, Docker wouldn’t be able to expose port 5000 to the host, and the app would not be reachable from our browser. If we change `POSTGRES_PASSWORD` in `docker-compose.yml` but forget to update the matching environment variables (or `.env` values) used by the app, the `web` container will fail to connect to the `db` container with an authentication error. This exercise showed how small config mismatches can break the whole stack, and why centralizing secrets via env vars is so important.
+
+---
