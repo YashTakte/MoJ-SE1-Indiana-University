@@ -95,7 +95,11 @@ def submit_joke():
     if form.validate_on_submit():
         joke_text = form.body.data
 
-        # 1. Call the AI Service (defensive: don't crash if AI is down)
+        # 1. Initialize AI fields with safe defaults
+        ai_rating = None
+        ai_score = None
+
+        # 2. Call the AI Service (defensive: don't crash if AI is down)
         ai_url = app.config.get("AI_SERVICE_URL")
         if ai_url:
             try:
@@ -106,10 +110,12 @@ def submit_joke():
                 )
                 if response.ok:
                     data = response.json()  # expects keys: score, rating, analysis
-                    score = data.get("score")
-                    rating = data.get("rating")
+                    ai_score = data.get("score")
+                    ai_rating = data.get("rating")
+
+                    # Flash what the AI decided
                     flash(
-                        f"AI Analysis: Rating={rating}, Score={score}",
+                        f"AI Analysis: Rating={ai_rating}, Score={ai_score}",
                         "info",
                     )
                 else:
@@ -117,19 +123,26 @@ def submit_joke():
             except requests.exceptions.RequestException:
                 flash("AI service is unavailable right now.", "warning")
 
-        # 2. Standard save logic (unchanged)
-        joke = Joke(body=joke_text, author=current_user)
+        # 3. Save the joke INCLUDING the AI fields (can still be None)
+        joke = Joke(
+            body=joke_text,
+            author=current_user,
+            ai_rating=ai_rating,
+            ai_score=ai_score,
+        )
         db.session.add(joke)
         db.session.commit()
 
-        # 3. Log joke creation (A14)
-        db.session.add(UserAction(
-            user=current_user,
-            action_type=UserAction.CREATE_JOKE,
-            target_type="Joke",
-            target_id=joke.id,
-            details=(joke.body[:60] + "…") if len(joke.body) > 60 else joke.body,
-        ))
+        # 4. Log joke creation (A14)
+        db.session.add(
+            UserAction(
+                user=current_user,
+                action_type=UserAction.CREATE_JOKE,
+                target_type="Joke",
+                target_id=joke.id,
+                details=(joke.body[:60] + "…") if len(joke.body) > 60 else joke.body,
+            )
+        )
         db.session.commit()
 
         flash("Your joke has been submitted!")

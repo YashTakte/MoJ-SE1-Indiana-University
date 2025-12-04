@@ -337,3 +337,11 @@
 * **Reflection:** We added a script (`boot.sh`) to run migrations automatically at container startup. We couldn't just add `RUN flask db upgrade` inside the `Dockerfile` because that runs at **build time**, when the Postgres container is not running yet. The database must exist and be reachable at **runtime**, so the migration step has to happen when the container starts, not while the image is being built.
 
 ---
+
+#### HW 11 (A16): Persisting the AI Analysis
+* **Date:** 2025-12-04
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/61
+* **Justification:** We chose this implementation because it cleanly extends the `Joke` model with `ai_rating` and `ai_score`, handles AI failures gracefully, and keeps the integration logic simple and well-documented. The migration was created and applied via Docker to ensure the Postgres schema matches the new model.
+* **Reflection:** `flask db migrate` only generates a new migration script based on changes in our models—it **does not** change the actual database. `flask db upgrade` is the command that actually applies those migrations to the production database running in our Postgres container. In this assignment, `migrate` wrote the “add ai_rating and ai_score” change into a migration file, and `upgrade` applied that change so the new columns existed in the real `joke` table.
+
+---
