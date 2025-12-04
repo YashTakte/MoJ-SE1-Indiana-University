@@ -312,3 +312,20 @@
 * **Reflection:** We used `--host=0.0.0.0` so Flask listens on all network interfaces inside the container; if we only listened on `127.0.0.1`, Docker wouldn’t be able to expose port 5000 to the host, and the app would not be reachable from our browser. If we change `POSTGRES_PASSWORD` in `docker-compose.yml` but forget to update the matching environment variables (or `.env` values) used by the app, the `web` container will fail to connect to the `db` container with an authentication error. This exercise showed how small config mismatches can break the whole stack, and why centralizing secrets via env vars is so important.
 
 ---
+
+#### ICE 16: "The AI Rater"
+* **Date:** 2025-12-03
+* **Roles:**
+    * Repo Admin: `@github-ntuhl`
+    * Process Lead (Ops): `@github-ytakte`
+    * Dev Crew (Backend): `@github-shahshan`
+    * QA Crew: `@github-perezand`, `@github-lelluri`
+* **Summary:** Added the `ai-service` container (a mock AI Flask app) to our Docker stack and wired the MoJ `submit_joke` route to call it using an HTTP POST with JSON. When a joke is submitted, the web app now sends the joke text to the AI service and flashes back the AI’s random rating and score.
+* **Evidence:**
+    * **Screenshot of the AI Analysis flash message (showing Rating + Score) after submitting a joke:**
+
+      ![AI Rating](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/assets/29249/0d4d31be-08b4-4284-a6e2-ecae1f63b77d)
+
+* **Reflection:** We used the hostname `http://ai-service:5002` inside the web container. Docker Compose automatically creates a private network and a DNS entry so `ai-service` resolves to the correct container IP, which is why the web service can call it by name instead of a hardcoded IP. This setup means we can swap or scale services without changing application code—only configuration.
+
+---
