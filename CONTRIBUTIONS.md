@@ -332,7 +332,7 @@
 
 #### HW 10 (A16): The Deployment Spec
 * **Date:** 2025-12-03
-* **Chosen PR:** 
+* **Chosen PR:** https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/pull/59 
 * **Justification:** This implementation adds a proper `.dockerignore`, an entrypoint script (`boot.sh`) that automatically runs `flask db upgrade` on container startup, and a Postgres healthcheck so the web app only starts after the database is ready. It also switches the container to use Gunicorn for a more production-like server.
 * **Reflection:** We added a script (`boot.sh`) to run migrations automatically at container startup. We couldn't just add `RUN flask db upgrade` inside the `Dockerfile` because that runs at **build time**, when the Postgres container is not running yet. The database must exist and be reachable at **runtime**, so the migration step has to happen when the container starts, not while the image is being built.
 
