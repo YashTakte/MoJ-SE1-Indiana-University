@@ -19,53 +19,63 @@ class User(UserMixin, db.Model):
 
     # New columns from Lecture 5
     password_hash = db.Column(db.String(128))
-    role = db.Column(db.String(10), index=True, default='user')
+    role = db.Column(db.String(10), index=True, default="user")
 
-    jokes = db.relationship('Joke', backref='author', lazy='dynamic')
+    jokes = db.relationship("Joke", backref="author", lazy="dynamic")
 
     # New methods from Lecture 5
     def set_password(self, password):
-        self.password_hash = generate_password_hash(password, method="pbkdf2:sha256")
+        self.password_hash = generate_password_hash(
+            password,
+            method="pbkdf2:sha256",
+        )
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
 
     def __repr__(self):
-        return '<User {}>'.format(self.username)
+        return "<User {}>".format(self.username)
 
 
 class Joke(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     body = db.Column(db.String(280), nullable=False)
     timestamp = db.Column(
-        db.DateTime, index=True, default=lambda: datetime.utcnow()
+        db.DateTime,
+        index=True,
+        default=lambda: datetime.utcnow(),
     )
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
-    
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"))
+
     # Ratings relationship (one-to-many from Joke to Rating)
-    ratings = db.relationship('Rating', backref='joke', lazy='dynamic')
+    ratings = db.relationship("Rating", backref="joke", lazy="dynamic")
 
     def average_rating(self):
         """Average score rounded to 1 decimal, or 'Not rated' if none."""
-        avg = db.session.query(func.avg(Rating.score)) \
-            .filter(Rating.joke_id == self.id).scalar()
+        avg = (
+            db.session.query(func.avg(Rating.score))
+            .filter(Rating.joke_id == self.id)
+            .scalar()
+        )
         return round(avg, 1) if avg is not None else "Not rated"
 
     def __repr__(self):
-        return '<Joke {}>'.format(self.body)
+        return "<Joke {}>".format(self.body)
 
 
 class Rating(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     score = db.Column(db.Integer, index=True, nullable=False)
     timestamp = db.Column(
-        db.DateTime, index=True, default=lambda: datetime.utcnow()
+        db.DateTime,
+        index=True,
+        default=lambda: datetime.utcnow(),
     )
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
-    joke_id = db.Column(db.Integer, db.ForeignKey('joke.id'))
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"))
+    joke_id = db.Column(db.Integer, db.ForeignKey("joke.id"))
 
     def __repr__(self):
-        return f'<Rating {self.score} for Joke {self.joke_id} by User {self.user_id}>'
+        return f"<Rating {self.score} for Joke {self.joke_id} by User {self.user_id}>"
 
 
 class UserAction(db.Model):
@@ -78,10 +88,14 @@ class UserAction(db.Model):
     # --- End Constants ---
 
     id = db.Column(db.Integer, primary_key=True)
-    timestamp = db.Column(db.DateTime, index=True, default=lambda: datetime.utcnow())
+    timestamp = db.Column(
+        db.DateTime,
+        index=True,
+        default=lambda: datetime.utcnow(),
+    )
 
-    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
-    user = db.relationship('User')
+    user_id = db.Column(db.Integer, db.ForeignKey("user.id"))
+    user = db.relationship("User")
 
     action_type = db.Column(db.String(50), index=True)
     target_type = db.Column(db.String(50))
@@ -90,4 +104,4 @@ class UserAction(db.Model):
 
     def __repr__(self):
         uname = self.user.username if self.user else "?"
-        return f'<UserAction {uname} {self.action_type}>'
+        return f"<UserAction {uname} {self.action_type}>"
