@@ -41,7 +41,7 @@ class Joke(db.Model):
         db.DateTime, index=True, default=lambda: datetime.utcnow()
     )
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
-
+    
     # Ratings relationship (one-to-many from Joke to Rating)
     ratings = db.relationship('Rating', backref='joke', lazy='dynamic')
 
