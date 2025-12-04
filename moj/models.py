@@ -47,6 +47,10 @@ class Joke(db.Model):
     )
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"))
 
+    # NEW: AI rating fields (nullable)
+    ai_rating = db.Column(db.String(30), nullable=True)
+    ai_score = db.Column(db.Integer, nullable=True)
+
     # Ratings relationship (one-to-many from Joke to Rating)
     ratings = db.relationship("Rating", backref="joke", lazy="dynamic")
 
