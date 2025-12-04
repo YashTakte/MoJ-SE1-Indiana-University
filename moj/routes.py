@@ -18,6 +18,7 @@ from moj.forms import (
 
 import csv
 import io
+import requests
 
 
 @app.route("/")
@@ -92,23 +93,48 @@ def change_password():
 def submit_joke():
     form = JokeForm()
     if form.validate_on_submit():
-        joke = Joke(body=form.body.data, author=current_user)
+        joke_text = form.body.data
+
+        # 1. Call the AI Service (defensive: don't crash if AI is down)
+        ai_url = app.config.get("AI_SERVICE_URL")
+        if ai_url:
+            try:
+                response = requests.post(
+                    f"{ai_url}/rate_joke",
+                    json={"joke_text": joke_text},
+                    timeout=2,
+                )
+                if response.ok:
+                    data = response.json()  # expects keys: score, rating, analysis
+                    score = data.get("score")
+                    rating = data.get("rating")
+                    flash(
+                        f"AI Analysis: Rating={rating}, Score={score}",
+                        "info",
+                    )
+                else:
+                    flash("AI service returned an error.", "warning")
+            except requests.exceptions.RequestException:
+                flash("AI service is unavailable right now.", "warning")
+
+        # 2. Standard save logic (unchanged)
+        joke = Joke(body=joke_text, author=current_user)
         db.session.add(joke)
         db.session.commit()
 
-        # --- A14: Log joke creation ---
+        # 3. Log joke creation (A14)
         db.session.add(UserAction(
             user=current_user,
             action_type=UserAction.CREATE_JOKE,
             target_type="Joke",
             target_id=joke.id,
-            details=(joke.body[:60] + "…") if len(joke.body) > 60 else joke.body
+            details=(joke.body[:60] + "…") if len(joke.body) > 60 else joke.body,
         ))
         db.session.commit()
-        # ---------------------------------------------------------------
 
         flash("Your joke has been submitted!")
         return redirect(url_for("index"))
+
     return render_template("submit_joke.html", title="Submit Joke", form=form)
 
 
