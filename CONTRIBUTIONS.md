@@ -329,3 +329,11 @@
 * **Reflection:** We used the hostname `http://ai-service:5002` inside the web container. Docker Compose automatically creates a private network and a DNS entry so `ai-service` resolves to the correct container IP, which is why the web service can call it by name instead of a hardcoded IP. This setup means we can swap or scale services without changing application code—only configuration.
 
 ---
+
+#### HW 10 (A16): The Deployment Spec
+* **Date:** 2025-12-XX
+* **Chosen PR:** 
+* **Justification:** This implementation adds a proper `.dockerignore`, an entrypoint script (`boot.sh`) that automatically runs `flask db upgrade` on container startup, and a Postgres healthcheck so the web app only starts after the database is ready. It also switches the container to use Gunicorn for a more production-like server.
+* **Reflection:** We added a script (`boot.sh`) to run migrations automatically at container startup. We couldn't just add `RUN flask db upgrade` inside the `Dockerfile` because that runs at **build time**, when the Postgres container is not running yet. The database must exist and be reachable at **runtime**, so the migration step has to happen when the container starts, not while the image is being built.
+
+---
