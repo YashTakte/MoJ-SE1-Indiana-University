@@ -1,76 +1,83 @@
 # tests/test_joke_create.py
+
 import pytest
 from unittest.mock import Mock
-import requests
 
-from moj import db
+from moj import app, db
 from moj.models import User, Joke
 
 
 @pytest.fixture
-def logged_in_user(client, app):
-    """
-    Helper fixture to create and log in a test user.
-    If you already have this fixture elsewhere, you can remove this one.
-    """
+def test_client():
+    """Create a fresh test client + DB with one user."""
+    app.config["TESTING"] = True
+    # Disable CSRF for tests so we can POST forms easily
+    app.config["WTF_CSRF_ENABLED"] = False
+
     with app.app_context():
-        user = User(username="testuser", email="test@example.com")
-        user.set_password("a")
+        # Fresh database for each test
+        db.drop_all()
+        db.create_all()
+
+        # Create a test user we can log in with
+        user = User(username="tester", email="tester@example.com")
+        user.set_password("password123")
         db.session.add(user)
         db.session.commit()
 
-    # Log the user in via the login route
-    client.post(
+        client = app.test_client()
+        yield client
+
+        # Teardown
+        db.session.remove()
+        db.drop_all()
+
+
+def test_ai_rating_persisted(test_client, monkeypatch):
+    """End-to-end test: joke submission persists AI rating and score."""
+
+    # 1. Log in as the test user
+    login_response = test_client.post(
         "/login",
-        data={"username": "testuser", "password": "a"},
+        data={
+            "username": "tester",
+            "password": "password123",
+        },
         follow_redirects=True,
     )
-    return user
+    assert login_response.status_code == 200
 
-
-def test_ai_rating_persisted_on_joke_create(client, app, logged_in_user, monkeypatch):
-    """
-    GIVEN a logged-in user
-    WHEN they submit a new joke
-      AND the AI service returns a mocked rating/score
-    THEN the Joke in the database should have ai_rating and ai_score set
-    """
-
-    # 1. Mock the external AI service call
+    # 2. Mock the external AI service call
     def fake_post(url, json, timeout):
-        fake_response = Mock()
-        fake_response.ok = True
-        fake_response.status_code = 200
-        fake_response.json.return_value = {
-            "rating": "Test-Rating",
+        fake_resp = Mock()
+        fake_resp.ok = True
+        fake_resp.status_code = 200
+        fake_resp.json.return_value = {
+            "rating": "G",
             "score": 4,
-            "analysis": "Mocked analysis",
+            "analysis": "Test analysis from fake AI",
         }
-        return fake_response
+        return fake_resp
 
-    monkeypatch.setattr(requests, "post", fake_post)
+    # IMPORTANT: patch the `requests.post` used *inside moj.routes*
+    monkeypatch.setattr("moj.routes.requests.post", fake_post)
 
-    # 2. Perform POST to the submit_joke route
+    # 3. Submit a new joke via the real route
     joke_text = "This is a test joke for AI persistence."
-    response = client.post(
+    resp = test_client.post(
         "/submit_joke",
         data={"body": joke_text},
         follow_redirects=True,
     )
+    assert resp.status_code == 200
+    # Optional: confirm flash message mentions AI Analysis
+    assert b"AI Analysis" in resp.data
 
-    # Ensure the request itself succeeded
-    assert response.status_code == 200
-
-    # 3. Query the database for the new joke and check fields
+    # 4. Check the database for the new joke and its AI fields
     with app.app_context():
-        joke = (
-            Joke.query.filter_by(body=joke_text)
-            .order_by(Joke.id.desc())
-            .first()
-        )
-
+        joke = Joke.query.order_by(Joke.id.desc()).first()
         assert joke is not None
         assert joke.body == joke_text
-        # Extra-credit part: AI fields must be persisted
-        assert joke.ai_rating == "Test-Rating"
+        # The important part: values from the mocked AI response
+        assert joke.ai_rating == "G"
         assert joke.ai_score == 4
