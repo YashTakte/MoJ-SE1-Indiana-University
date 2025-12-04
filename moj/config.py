@@ -15,3 +15,5 @@ class Config:
 
     SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or _default_sqlite_uri
     SQLALCHEMY_TRACK_MODIFICATIONS = False
+
+    AI_SERVICE_URL = os.environ.get('AI_SERVICE_URL') or 'http://localhost:5001'
