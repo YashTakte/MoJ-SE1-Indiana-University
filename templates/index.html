@@ -24,7 +24,19 @@
         </span>
       </p>
 
-      <p>{{ joke.body }}</p>
+      <p>
+        {{ joke.body }}
+        {% if joke.ai_rating %}
+          <span class="badge bg-secondary" style="margin-left: 8px;">
+            {{ joke.ai_rating }}
+          </span>
+        {% endif %}
+        {% if joke.ai_score is not none %}
+          <span class="badge bg-info" style="margin-left: 4px;">
+            Score: {{ joke.ai_score }}
+          </span>
+        {% endif %}
+      </p>
 
       {# --- Ratings UI --- #}
       {% set avg = joke.average_rating() %}
