@@ -2,15 +2,19 @@ FROM python:3.10-slim
 
 WORKDIR /app
 
-# Copy requirements first to leverage Docker cache
+# Copy requirements and install
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the rest of the app
 COPY . .
 
-# Expose the port Flask runs on
+# Copy boot script and make it executable
+COPY boot.sh .
+RUN chmod +x boot.sh
+
+# Expose the port Gunicorn/Flask will listen on
 EXPOSE 5000
 
-# Command to run the app (listening on all interfaces)
-CMD ["flask", "run", "--host=0.0.0.0"]
+# Use the entrypoint script to run migrations then start the app
+CMD ["./boot.sh"]
