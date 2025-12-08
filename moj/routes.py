@@ -1,5 +1,5 @@
 # moj/routes.py
-from flask import render_template, redirect, url_for, request, flash, make_response
+from flask import render_template, redirect, url_for, request, flash, make_response, jsonify
 from flask_login import login_user, logout_user, current_user, login_required
 
 from moj import app, db
@@ -28,6 +28,30 @@ def index():
     """Renders the main index.html page with a feed of jokes."""
     jokes_list = Joke.query.order_by(Joke.timestamp.desc()).all()
     return render_template("index.html", title="Home", jokes=jokes_list)
+
+
+@app.route("/api/jokes", methods=["GET"])
+def api_jokes():
+    """Return all jokes as JSON for the frontend API."""
+    jokes = Joke.query.order_by(Joke.timestamp.desc()).all()
+
+    jokes_list = []
+    for joke in jokes:
+        jokes_list.append(
+            {
+                "id": joke.id,
+                "body": joke.body,
+                "timestamp": joke.timestamp.isoformat()
+                if joke.timestamp
+                else None,
+                "author_username": joke.author.username if joke.author else None,
+                "ai_rating": getattr(joke, "ai_rating", None),
+                "ai_score": getattr(joke, "ai_score", None),
+                # Only expose what we actually want the frontend to see
+            }
+        )
+
+    return jsonify({"jokes": jokes_list, "count": len(jokes_list)})
 
 
 @app.route("/login", methods=["GET", "POST"])
