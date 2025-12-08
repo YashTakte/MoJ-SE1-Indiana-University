@@ -4,9 +4,12 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import LoginManager
 from flask_wtf import CSRFProtect
+from flask_cors import CORS
 
 app = Flask(__name__, template_folder='../templates')
 app.config.from_object(Config)
+
+CORS(app)
 
 csrf = CSRFProtect(app)
 
