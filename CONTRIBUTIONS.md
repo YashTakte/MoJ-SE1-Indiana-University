@@ -345,3 +345,20 @@
 * **Reflection:** `flask db migrate` only generates a new migration script based on changes in our models—it **does not** change the actual database. `flask db upgrade` is the command that actually applies those migrations to the production database running in our Postgres container. In this assignment, `migrate` wrote the “add ai_rating and ai_score” change into a migration file, and `upgrade` applied that change so the new columns existed in the real `joke` table.
 
 ---
+
+#### ICE 17: "The API Blueprint"
+* **Date:** 2025-12-08
+* **Roles:**
+    * Repo Admin: `@github-shahshan`
+    * Process Lead: `@github-ntuhl`
+    * Dev Crew (API): `@github-perezand`
+    * QA Crew: `@github-ytakte`, `@github-lelluri` 
+* **Summary:** Created the `/api/jokes` endpoint that returns all jokes as JSON, including `id`, `body`, `timestamp`, `author_username`, and `ai_rating`. Installed and configured `flask-cors` so external frontends can safely call the API over HTTP.
+* **Evidence:**
+    * **Screenshot of the browser displaying JSON output from `http://localhost:5000/api/jokes`:**
+
+      ![JSON](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/assets/29249/f8947e78-660e-4c82-8ab1-1beac435d995)
+
+* **Reflection:** We had to manually loop through the `Joke` objects and build dictionaries because SQLAlchemy model instances are not JSON-serializable by default. They contain Python objects, lazy relationship proxies, and internal state that Flask’s JSON encoder doesn’t know how to turn into plain JSON. By explicitly constructing a list of simple dicts (with strings, numbers, and `None`), we control exactly which fields are exposed and ensure the data is in a format that `jsonify` can serialize correctly.
+
+---
