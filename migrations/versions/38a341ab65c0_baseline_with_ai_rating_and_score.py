@@ -1,8 +1,8 @@
-"""empty message
+"""baseline with ai rating and score
 
-Revision ID: bc7a814f4e78
+Revision ID: 38a341ab65c0
 Revises: 
-Create Date: 2025-11-12 17:31:44.080965
+Create Date: 2025-12-04 02:46:19.652694
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = 'bc7a814f4e78'
+revision = '38a341ab65c0'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -36,11 +36,28 @@ def upgrade():
     sa.Column('body', sa.String(length=280), nullable=False),
     sa.Column('timestamp', sa.DateTime(), nullable=True),
     sa.Column('user_id', sa.Integer(), nullable=True),
+    sa.Column('ai_rating', sa.String(length=30), nullable=True),
+    sa.Column('ai_score', sa.Integer(), nullable=True),
     sa.ForeignKeyConstraint(['user_id'], ['user.id'], ),
     sa.PrimaryKeyConstraint('id')
     )
     with op.batch_alter_table('joke', schema=None) as batch_op:
         batch_op.create_index(batch_op.f('ix_joke_timestamp'), ['timestamp'], unique=False)
+
+    op.create_table('user_action',
+    sa.Column('id', sa.Integer(), nullable=False),
+    sa.Column('timestamp', sa.DateTime(), nullable=True),
+    sa.Column('user_id', sa.Integer(), nullable=True),
+    sa.Column('action_type', sa.String(length=50), nullable=True),
+    sa.Column('target_type', sa.String(length=50), nullable=True),
+    sa.Column('target_id', sa.Integer(), nullable=True),
+    sa.Column('details', sa.String(length=256), nullable=True),
+    sa.ForeignKeyConstraint(['user_id'], ['user.id'], ),
+    sa.PrimaryKeyConstraint('id')
+    )
+    with op.batch_alter_table('user_action', schema=None) as batch_op:
+        batch_op.create_index(batch_op.f('ix_user_action_action_type'), ['action_type'], unique=False)
+        batch_op.create_index(batch_op.f('ix_user_action_timestamp'), ['timestamp'], unique=False)
 
     op.create_table('rating',
     sa.Column('id', sa.Integer(), nullable=False),
@@ -66,6 +83,11 @@ def downgrade():
         batch_op.drop_index(batch_op.f('ix_rating_score'))
 
     op.drop_table('rating')
+    with op.batch_alter_table('user_action', schema=None) as batch_op:
+        batch_op.drop_index(batch_op.f('ix_user_action_timestamp'))
+        batch_op.drop_index(batch_op.f('ix_user_action_action_type'))
+
+    op.drop_table('user_action')
     with op.batch_alter_table('joke', schema=None) as batch_op:
         batch_op.drop_index(batch_op.f('ix_joke_timestamp'))
 
