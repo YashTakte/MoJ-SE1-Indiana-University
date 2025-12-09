@@ -198,9 +198,11 @@ Admins can view these logs in the admin panel, export them as CSV, or prune old 
 
 **Example:**
 ```python
-app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY')
-app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL')
+SECRET_KEY = os.environ.get("SECRET_KEY") or "dev-secret-key-change-me"
+SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL") or _default_sqlite_uri
+AI_SERVICE_URL = os.environ.get('AI_SERVICE_URL')
 ```
+**Pragmatic Note:** We use `or` fallbacks for local development (like `"dev-secret-key-change-me"` and SQLite). In production (Docker), environment variables override these defaults. This balances the 12-Factor config principle with developer convenience.
 
 **2. Dependencies – Explicitly Declare and Isolate Dependencies**
 
