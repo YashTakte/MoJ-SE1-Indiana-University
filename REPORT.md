@@ -1,4 +1,4 @@
-# MoJ Capstone – Final Architectural Report (A18)
+# MoJ Capstone - Final Architectural Report (A18)
 
 **Team:** Commit Crew (Team 3)  
 **Repository:** FA25-SE1-Team03-moj  
@@ -183,7 +183,7 @@ Admins can view these logs in the admin panel, export them as CSV, or prune old 
 
 ### Three 12-Factor App Principles
 
-**1. Config – Store Configuration in the Environment**
+**1. Config - Store Configuration in the Environment**
 
 **What We Do:**
 - All configuration (SECRET_KEY, DATABASE_URI, AI service URL) comes from environment variables
@@ -204,7 +204,7 @@ AI_SERVICE_URL = os.environ.get('AI_SERVICE_URL')
 ```
 **Pragmatic Note:** We use `or` fallbacks for local development (like `"dev-secret-key-change-me"` and SQLite). In production (Docker), environment variables override these defaults. This balances the 12-Factor config principle with developer convenience.
 
-**2. Dependencies – Explicitly Declare and Isolate Dependencies**
+**2. Dependencies - Explicitly Declare and Isolate Dependencies**
 
 **What We Do:**
 - All Python packages listed in `requirements.txt`
@@ -225,7 +225,7 @@ Flask-SQLAlchemy==3.1.1
 psycopg2-binary
 ```
 
-**3. Logs – Treat Logs as Event Streams**
+**3. Logs - Treat Logs as Event Streams**
 
 **What We Do:**
 - Application writes logs to stdout (standard output)
