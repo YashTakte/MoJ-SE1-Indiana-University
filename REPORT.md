@@ -22,7 +22,7 @@ This single command starts all services (web, db, ai-service, frontend), runs da
 
 ### System Architecture Diagram
 
-![System Architecture Diagram](<Architecture Diagram.png>)
+![Architecture Diagram](https://github.iu.edu/FA25-SE1-Team03-moj/FA25-SE1-Team03-moj/assets/29249/06098287-8c13-4c89-98a5-7459a3983b8c)
 
 ### The 4-Layer Stack
 
